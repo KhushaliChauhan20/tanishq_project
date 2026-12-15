@@ -472,9 +472,9 @@ const Home = () => {
                             return (
                                 <div
                                     key={index}
-                                    className="w-40 sm:w-44 md:w-52 lg:w-auto">
+                                    className="w-40 sm:w-44 md:w-60 lg:w-auto">
 
-                                    <div className=" h-42 sm:h-60 md:h-72 lg:h-90 w-40 lg:w-full rounded-xl overflow-hidden border border-gray-200 ">
+                                    <div className=" h-42 sm:h-60 md:h-72 lg:h-90 w-40 md:w-full lg:w-full rounded-xl overflow-hidden border border-gray-200 ">
                                         <img
                                             src={data.img}
                                             alt={data.text}
