@@ -338,7 +338,7 @@ const Home = () => {
 
         </section>
 
-            <section>
+            <section className='mt-10'>
                 <div className='text-[#300708] text-2xl lg:text-[40px]  flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
                 <div className=' font-medium text-gray-600 lg:text-[24px] flex justify-center items-center font-["Fraunces"]'>Explore our newly launched collection</div>
                 <div className='grid grid-cols-1 lg:grid-cols-2 mx-5 lg:mx-22 my-8 gap-2'>
