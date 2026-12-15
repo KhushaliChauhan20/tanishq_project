@@ -95,53 +95,69 @@ const Navbar = () => {
 
 
                 {/* ================= MOBILE HEADER ================= */}
-                <div className='fixed top-0 z-50 bg-white left-0 w-full px-4 pb-3 shadow-xl'>
-                    <div className="flex lg:hidden items-center ">
+                <div className="fixed top-0 left-0 z-[100] bg-white w-full px-4 pb-3 shadow-xl">
 
-                        {/* Hamburger Menu */}
+                    {/* Mobile header */}
+                    <div className="flex lg:hidden items-center">
+
                         <button
                             onClick={() => setMenuOpen(!menuOpen)}
                             className="text-red-900"
-                            aria-label={menuOpen ? "Close menu" : "Open menu"}
                         >
                             {menuOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>
 
-                        {/* Logo */}
                         <img
                             src={smlogo}
                             alt="Logo"
                             className="h-18 w-18 object-contain ms-2"
                         />
 
-                        {/* Mobile Icons */}
                         <div className="flex items-center gap-3 text-red-900 ml-auto">
-                            <Store size={21} strokeWidth={1} />
-                            <Heart size={21} strokeWidth={1} />
-                            <UserRound size={21} strokeWidth={1} className='hidden md:block' />
-                            <ShoppingBag size={21} strokeWidth={1} />
+                            <Store size={21} />
+                            <Heart size={21} />
+                            <UserRound size={21} className="hidden md:block" />
+                            <ShoppingBag size={21} />
                         </div>
 
                     </div>
 
-
-                    {/* ================= MOBILE SEARCH ================= */}
-
+                    {/* Mobile search */}
                     <div className="flex lg:hidden mt-3 border border-gray-300 rounded-xl px-3 py-4 items-center gap-3">
-
-                        <Search size={20} strokeWidth={1} className="text-red-900 shrink-0" />
-
+                        <Search size={20} />
                         <input
                             type="text"
                             placeholder="Search for gold Jewellery"
                             className="flex-1 min-w-0 focus:outline-none text-sm"
                         />
-
-                        <Camera size={20} strokeWidth={1} className="text-red-900 shrink-0" />
-
-                        <Mic size={20} strokeWidth={1} className="text-red-900 shrink-0" />
-
+                        <Camera size={20} />
+                        <Mic size={20} />
                     </div>
+
+                    {/* Expandable mobile menu */}
+                    {menuOpen && (
+                        <div className="lg:hidden mt-4 border-t border-gray-200 py-3 bg-white max-h-[70vh] overflow-y-auto">
+
+                            {categories.map((item, index) => (
+                                <div
+                                    key={index}
+                                    onClick={() => setMenuOpen(false)}
+                                    className="flex items-center gap-3 p-3 border-b border-gray-100 cursor-pointer"
+                                >
+                                    <img
+                                        src={item.img}
+                                        alt=""
+                                        className="h-7 w-7 object-contain"
+                                    />
+                                    <span className="text-sm text-gray-800">
+                                        {item.title}
+                                    </span>
+                                </div>
+                            ))}
+
+                        </div>
+                    )}
+
                 </div>
 
                 {/* ================= DESKTOP CATEGORY NAVIGATION ================= */}
@@ -258,11 +274,11 @@ const Navbar = () => {
 
                 </div>
 
-                {/* ================= MOBILE EXPANDABLE MENU ================= */}
+                {/* ================= MOBILE EXPANDABLE MENU =================
 
                 {menuOpen && (
 
-                    <div className="md:hidden mt-4 border-t border-gray-200 py-3">
+                    <div className="md:hidden mt-4 border-t border-gray-200 py-3 z-100">
 
                         <div className="flex flex-col">
 
@@ -288,7 +304,7 @@ const Navbar = () => {
 
                             ))}
 
-                            {/* Additional Mobile Icons */}
+                            
                             <div className="flex items-center justify-around py-5 text-red-900">
 
                                 <div className="flex flex-col items-center gap-1">
@@ -312,7 +328,7 @@ const Navbar = () => {
 
                     </div>
 
-                )}
+                )} */}
 
             </header>
 

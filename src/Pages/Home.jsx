@@ -801,10 +801,10 @@ const Home = () => {
                 <div className="flex flex-col lg:flex-row">
 
                     {/* Left Section - Heading */}
-                    <div className=" w-full lg:w-1/2 h-[80px] lg:h-[400px] border-t border-gray-300 lg:border-e flex flex-col justify-center items-center px-4 py-10 lg:py-">
+                    <div className=" w-full lg:w-1/2 h-[80px] lg:h-[400px] border-t border-gray-300 lg:border-e flex flex-col justify-center items-center px-4 py-10 md:py-20">
                         <div className="flex flex-col items-center text-center">
 
-                            <span className=" text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-['Fraunces']">
+                            <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-['Fraunces']">
                                 Tanishq
                                 <span className="text-red-900">&nbsp;Assurance</span>
                             </span>
@@ -988,8 +988,10 @@ const Home = () => {
                             <img src={bgsm} alt="" className='absolute h-full w-full object-fill block lg:hidden md:hidden' />
                         </div>
 
-                        <div className='absolute lg:top-15 lg:left-14 top-25 left-5 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
-                            <img src={exchangeLogo} alt="" className='lg:w-30 w-17 lg:ms-4' />
+                        <div className='absolute md:left-60 lg:top-15 lg:left-14 top-25 left-5 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
+
+                            <img src={exchangeLogo} alt="" className='lg:w-30 w-17 lg:ms-4 md:w-25' />
+
                             <div className='w-70 text-md lg:text-3xl lg:w-115 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-normal lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
 
                             <div className='lg:mt-8 lg:mt-10'><button className='lg:bottom-10 lg:bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 lg:border-1 lg:border-yellow-600 flex  justify-center items-center gap-4 text-xs lg:text-2xl lg:text-black text-yellow-600'>Know more <ChevronRight /> </button></div>
