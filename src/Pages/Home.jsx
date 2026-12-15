@@ -391,10 +391,11 @@ const Home = () => {
                     )}
                     <button
                         onClick={() => setIsMuted(!isMuted)}
-                        className="absolute top-5 right-5 text-white p-3 z-10"
-                    >
+                        className="absolute top-5 right-5 text-white p-3 z-10">
                         {isMuted ? <VolumeX size={30} /> : <Volume2 size={30} />}
                     </button>
+
+                    <button className='absolute bg-blue-900 bottom-2 text-sm text-white uppercase px-10 py-3 rounded-full'>Explore</button>
 
                 </div>
 
