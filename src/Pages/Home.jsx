@@ -23,6 +23,8 @@ import flower from '../assets/flower_design.svg'
 import { ChevronRight, Play, Volume2, VolumeX, IndianRupee, Heart } from 'lucide-react'
 import gift from '../assets/gifticon.svg'
 import bg from '../assets/home-exchange-bg-desktop.svg'
+import bgsm from '../assets/home-exchange-bg.svg'
+
 import exchangeLogo from '../assets/home-exchange-icon.svg'
 import product from '../assets/products/2.webp'
 import product1 from '../assets/products/1.webp'
@@ -342,7 +344,8 @@ const Home = () => {
                 <div className='text-[#300708] text-2xl lg:text-[40px]  flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
                 <div className=' font-medium text-gray-600 lg:text-[24px] flex justify-center items-center font-["Fraunces"]'>Explore our newly launched collection</div>
                 <div className='grid grid-cols-1 lg:grid-cols-2 mx-5 lg:mx-22 my-8 gap-2'>
-                    <div className='flex justify-end items-end'><img src={under50} alt="" className='lg:h-full object-cover rounded-xl' /></div>
+                    <div className='flex justify-end items-end md:justify-center '>
+                        <img src={under50} alt="" className='lg:h-full object-cover rounded-xl' /></div>
                     <div className='flex flex-col gap-2'>
                         <div><img src={stunning} alt="" className='rounded-xl' /></div>
                         <div><img src={goldcoins} alt="" className='rounded-xl' /></div>
@@ -981,7 +984,8 @@ const Home = () => {
                     <div className='relative lg:h-150 lg:w-140 h-90 w-full order-1 lg:order-2'>
 
                         <div className='h-full w-full'>
-                            <img src={bg} alt="" className='absolute h-full w-full object-fill' />
+                            <img src={bg} alt="" className='absolute h-full w-full object-fill hidden lg:block md:block' />
+                            <img src={bgsm} alt="" className='absolute h-full w-full object-fill block lg:hidden md:hidden' />
                         </div>
 
                         <div className='absolute lg:top-15 lg:left-14 top-25 left-5 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
