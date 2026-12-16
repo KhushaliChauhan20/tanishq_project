@@ -1,6 +1,6 @@
 import logo from '../assets/logo.svg'
 import smlogo from '../assets/sm-logo.svg'
-import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag } from 'lucide-react'
+import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft } from 'lucide-react'
 import jewllery from '../assets/jewllery.svg'
 import gold from '../assets/gold.svg'
 import diamond from '../assets/diamond.svg'
@@ -12,7 +12,7 @@ import gift from '../assets/gifting.svg'
 import under from '../assets/rings.svg'
 import more from '../assets/tanishq-logo.svg'
 import { Menu, X, MoveUpRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import goldimg from '../assets/jewellery/gold-page-desktop.webp'
 import alljewel from '../assets/jewellery/all-jew-menu-bottom.webp'
 
@@ -29,8 +29,57 @@ import chain from '../assets/jewellery/10.webp'
 import necklaceset from '../assets/jewellery/11.webp'
 import set from '../assets/jewellery/12.webp'
 
+import price1 from '../assets/jewellery/price/1.webp'
+import price2 from '../assets/jewellery/price/2.webp'
+import price3 from '../assets/jewellery/price/3.webp'
+import price4 from '../assets/jewellery/price/4.webp'
+
+import officeware from '../assets/jewellery/occasion/1.webp'
+import mordernware from '../assets/jewellery/occasion/2.webp'
+import casualware from '../assets/jewellery/occasion/3.webp'
+import traditionalware from '../assets/jewellery/occasion/4.webp'
+
+import women from '../assets/jewellery/Gender/women.webp'
+import men from '../assets/jewellery/Gender/men.webp'
+import kids from '../assets/jewellery/Gender/kids.webp'
+
+import rivaahgold from '../assets/gold/rivaah-gold-desktop.webp'
+import goldbottom from '../assets/gold/gold-menu-bottom.webp'
+import dxcdesktop from '../assets/diamond/dxc-desktop.webp'
+import diamondbottom from '../assets/diamond/diamond-bottom.webp'
+import earringsbottom from '../assets/earrings/earrings-bottom.webp'
+import under1 from '../assets/dailywear/under-50.webp'
+import dailywearbottom from '../assets/dailywear/dailywear-bottom.webp'
+import gemstonedesktop from '../assets/gemstone/gemstone-desktop.webp'
 
 const Navbar = () => {
+
+    const images = import.meta.glob(
+        "../assets/**/*.{webp,png,jpg,svg}",
+        {
+            eager: true,
+            import: "default"
+        }
+    );
+
+    const searchTexts = [
+        "gold jewellery",
+        "diamond rings",
+        "mangalsutra",
+        "earrings",
+        "necklaces"
+    ];
+
+    const [placeholderIndex, setPlaceholderIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setPlaceholderIndex((prev) => (prev + 1) % searchTexts.length);
+        }, 2500);
+
+        return () => clearInterval(interval);
+    }, []);
+
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeMenu, setActiveMenu] = useState(null);
 
@@ -47,32 +96,55 @@ const Navbar = () => {
         { img: more, title: "More" },
     ];
 
-
+    const [activeSubMenu, setActiveSubMenu] = useState("Category");
     return (
         <>
-            <header className="w-full bg-white px-4 sm:px-6 lg:px-0 pb-3">
+            <header className="w-full bg-white px-4 sm:px-6 lg:px-0 ">
 
                 {/*  DESKTOP HEADER  */}
-                <div className=" hidden lg:flex fixed top-0 z-50 items-center justify-center gap-40 w-full bg-white py-2 ">
+                <div className=" hidden lg:flex fixed top-0 z-50 items-center justify-center gap-36 w-full bg-white pt-2 ">
                     {/* Logo */}
                     <img
                         src={logo}
                         alt="Logo"
-                        className="h-16 w-16 lg:h-20 lg:w-20 object-contain shrink-0"
+                        className="h-16 w-16 lg:h-18 lg:w-18 object-contain shrink-0"
                     />
 
                     {/* Search Bar */}
                     <div className="flex-1 max-w-xl">
-                        <div className="border border-gray-300 rounded-full p-3  flex items-center gap-4">
+                        <div className="border border-gray-300 rounded-full px-3 py-2 flex items-center gap-4 ">
 
                             <Search size={21} strokeWidth={1} className="text-red-900 shrink-0" />
 
-                            <input
-                                type="text"
-                                placeholder="Search for gold Jewellery"
-                                className="flex-1 min-w-0 focus:outline-none"
-                            />
+                            <div className="flex-1 min-w-0 relative h-6 overflow-hidden">
 
+                                <input
+                                    type="text"
+                                    placeholder=" Search for"
+                                    className="absolute inset-0 w-full bg-transparent focus:outline-none z-10 text-gray-400"
+                                />
+
+                                <div className="absolute inset-0">
+
+                                    {searchTexts.map((text, index) => (
+                                        <div
+                                            key={index}
+                                            className={`absolute inset-0 flex items-center transition-all duration-500 ease-in-out  ${index === placeholderIndex
+                                                ? "translate-y-0 opacity-100"
+                                                : index === (placeholderIndex - 1 + searchTexts.length) % searchTexts.length
+                                                    ? "-translate-y-full opacity-0"
+                                                    : "translate-y-full opacity-0"
+                                                }`}
+                                        >
+                                            <span className="text-gray-300 text-sm ms-19 ">
+                                                {text}
+                                            </span>
+                                        </div>
+                                    ))}
+
+                                </div>
+
+                            </div>
                             <Camera size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
 
                             <Mic size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
@@ -81,13 +153,13 @@ const Navbar = () => {
                     </div>
 
                     {/* Right Icons */}
-                    <div className="flex items-center gap-4 lg:gap-5 text-red-900 shrink-0">
+                    <div className="flex items-center gap-4 lg:gap-8 text-red-900 shrink-0">
 
-                        <Gem size={22} strokeWidth={1} />
+                        <div title=''><Gem size={22} strokeWidth={1} /></div>
                         <Store size={22} strokeWidth={1} />
                         <Heart size={22} strokeWidth={1} />
                         <UserRound size={22} strokeWidth={1} />
-                        <ShoppingBag size={22} strokeWidth={1} />
+                        <div className='flex relative ' title='Cart '><ShoppingBag size={22} strokeWidth={1} /><sup className='absolute left-4 bg-red-900 h-4 w-4 rounded-full text-white flex justify-center items-center text-xs'>0</sup></div>
 
                     </div>
 
@@ -166,18 +238,18 @@ const Navbar = () => {
                     className="relative"
                     onMouseLeave={() => setActiveMenu(null)}
                 >
-                    <nav className="hidden lg:block mt-25">
+                    <nav className="hidden lg:block mt-20">
 
-                        <div className="flex items-center justify-center gap-5 lg:gap-8">
+                        <div className="flex items-center justify-center gap-5 lg:gap-7">
 
                             {categories.map((item, index) => (
                                 <div
                                     key={index}
                                     onMouseEnter={() => setActiveMenu(item.title)}
-                                    className={`flex items-center gap-2 cursor-pointer whitespace-nowrap text-md py-3
+                                    className={`flex items-center gap-2 cursor-pointer whitespace-nowrap text-md pt-1
                         ${activeMenu === item.title
-                                            ? "text-[#800d19] font-semibold border-b-2 border-[#800d19]"
-                                            : ""
+                                            ? "font-semibold text-red-800 border-b-2 border-[#800d19]"
+                                            : "text-gray-700"
                                         }`}
                                 >
                                     <img
@@ -186,7 +258,7 @@ const Navbar = () => {
                                         className="h-5 w-5 object-contain"
                                     />
 
-                                    {item.title}
+                                    <div className='text-lg'>{item.title}</div>
                                 </div>
                             ))}
 
@@ -197,59 +269,145 @@ const Navbar = () => {
 
                     {/* ALL JEWELLERY MENU */}
                     {activeMenu === "All Jewellery" && (
-                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex">
-                            <div className='flex flex-col gap-5 ps-10 pe-20 py-4 text-xl border border-gray-200'>
-                                <div className='  flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl hover:border hover:border-[#E5D4D9] hover:bg-[#F3E8E9] hover:text-red-900 hover:font-semibold'>Category</div>
-                                <div className='  flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl hover:border hover:border-[#E5D4D9] hover:bg-[#F3E8E9] hover:text-red-900 hover:font-semibold'>Price</div>
-                                <div className='  flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl hover:border hover:border-[#E5D4D9] hover:bg-[#F3E8E9] hover:text-red-900 hover:font-semibold'>Occasion</div>
-                                <div className='  flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl hover:border hover:border-[#E5D4D9] hover:bg-[#F3E8E9] hover:text-red-900 hover:font-semibold'>Gender</div>
-                            </div>
-                            <div className=' w-230 h-115'>
-                                <div className='grid grid-cols-3'>
-                                    <div className=' border-y border-r border-y-gray-200 border-r-gray-200 flex flex-col items-center justify-center'>
-                                        <div className='flex flex-col gap-4 py-8'>
-                                            <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><img src={jewllerys} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />All Jewellery</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={ring} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Finger Rings</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={nosepin} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Nose Pin</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={bangle} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Bangles</div>
-                                        </div>
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
 
+                                {["Category", "Price", "Occasion", "Gender"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
                                     </div>
-                                    <div className='border-y border-r border-y-gray-200 border-r-gray-200 flex flex-col items-center justify-center'>
-                                        <div className='flex flex-col gap-4 py-8'>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={earing} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Earings</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={mangalsutra} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Mangalsutra</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={necklace} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Necklace </div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={bracelate} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Braceltes</div>
-                                        </div>
-                                    </div>
-                                    <div className='border-y border-y-gray-200  flex flex-col items-center justify-center'>
-                                        <div className='flex flex-col gap-4 py-8'>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={pendent} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Pendants</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={chain} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Chains</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><img src={necklaceset} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' />Necklace Set</div>
-                                            <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer '><img src={set} alt="" className='h-10 w-10 rounded-full border border-transparent  group-hover:border-red-900' /><span className='w-22'>Pendants & Earring Set </span></div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                                <div className='p-5 rounded-xl '>
-                                    <div className='bg-[#F3E8E9] w-full flex relative'>
-                                        <img src={alljewel} alt="" />
-                                        <div>
-                                            <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
-                                            <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
-                                        </div>
-                                        <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
-                                    </div>
-                                </div>
+                                ))}
 
                             </div>
+                            <div className="">
 
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={jewllerys} alt="" className='h-7 w-7 rounded-full' /></div>All Jewellery</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={ring} alt="" className='h-7 w-7 rounded-full' /></div>Finger Rings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={nosepin} alt="" className='h-7 w-7 rounded-full' /></div>Nose Pin</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={bangle} alt="" className='h-7 w-7 rounded-full' /></div>Bangles</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={earing} alt="" className='h-7 w-7 rounded-full' /></div>Earings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={mangalsutra} alt="" className='h-7 w-7 rounded-full' /></div>Mangalsutra</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={necklace} alt="" className='h-7 w-7 rounded-full' /></div>Necklace </div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={bracelate} alt="" className='h-7 w-7 rounded-full' /></div>Braceltes</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={pendent} alt="" className='h-7 w-7 rounded-full' /></div>Pendants</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={chain} alt="" className='h-7 w-7 rounded-full' /></div>Chains</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={necklaceset} alt="" className='h-7 w-7 rounded-full' /></div>Necklace Set</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer '><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={set} alt="" className='h-7 w-7 rounded-full' /></div><span className='w-22'>Pendants & Earring Set </span></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={alljewel} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* PRICE CONTENT */}
+                                {activeSubMenu === "Price" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={price1} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />25K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={price2} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>25K-50K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={price3} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>50K-1L</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={price4} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>1L & Above </span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={alljewel} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* OCCASION CONTENT */}
+                                {activeSubMenu === "Occasion" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={officeware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Office Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={casualware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Casual Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={mordernware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Morden Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={traditionalware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Traditional Ware</span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={alljewel} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* GENDER CONTENT */}
+                                {activeSubMenu === "Gender" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex gap-6 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={women} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />Women</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={men} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Men</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={kids} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Kids & Teens</span></div>
+
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={alljewel} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                            </div>
                             <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
-                                <div className='h-full w-full p-5 '>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
                                     <img src={goldimg} alt="" className='rounded-2xl ' />
-                                    <span className='text-2xl mt-5'>Discover Timeless crafted Gold Jewellery</span>
+                                    <span className='text-2xl'>Discover Timeless crafted Gold Jewellery</span>
                                     <div className='text-red-900 w-50 '>
                                         <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
                             </div>
@@ -259,76 +417,849 @@ const Navbar = () => {
 
                     {/* GOLD MENU */}
                     {activeMenu === "Gold" && (
-                        <div className="absolute top-full left-0 z-50 w-full bg-white shadow-xl">
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
 
+                                {["Category", "Price", "Occasion", "Gold Coin", "Men", "Metal"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>All Gold</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Earings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold rings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Nose Pin</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Bangles</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/6.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Chains</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/7.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Engagement Rings </div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/8.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Kadas</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/9.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Bracletes</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/10.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Pendents</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/11.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold Necklace</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer '><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/category/12.webp"]} alt="" className='h-7 w-7 rounded-full' /></div><span className='w-22'>Gold Mangalsutras </span></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* PRICE CONTENT */}
+                                {activeSubMenu === "Price" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/gold/price/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />25K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/gold/price/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>25K-50K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/gold/price/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>50K-1L</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/gold/price/4.jpg"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>1L & Above </span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* OCCASION CONTENT */}
+                                {activeSubMenu === "Occasion" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={officeware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Office Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={casualware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Casual Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={mordernware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Morden Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={traditionalware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Traditional Ware</span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Gold Coin */}
+                                {activeSubMenu === "Gold Coin" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>1 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>5 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>25 Gram</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>2 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>8 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/6.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>50 Gram </div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/7.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>4 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/coin/8.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>10 Gram</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* Men */}
+                                {activeSubMenu === "Men" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>1 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>5 Gram</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>2 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>8 Gram</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>4 Gram</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/men/6.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>10 Gram</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* Metal */}
+                                {activeSubMenu === "Metal" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/metal/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Rose</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/metal/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>White</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gold/metal/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Yellow</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                            </div>
+                            <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
+                                    <img src={rivaahgold} alt="" className='rounded-2xl ' />
+                                    <span className='text-2xl'>Jewellery for every story your wedding holds</span>
+                                    <div className='text-red-900 w-50 '>
+                                        <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
+                            </div>
                         </div>
                     )}
 
 
                     {/* DIAMOND MENU */}
                     {activeMenu === "Diamond" && (
-                        <div className="absolute top-full left-0 z-50 w-full bg-white shadow-xl">
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
+
+                                {["Category", "Price", "Occasion", "Gender"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>All Diamond</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Earings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Necklace Set</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Pendent</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Bangles</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/6.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Rings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/7.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Necklace </div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/8.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Bracletes</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/9.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Mangalsutra</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/diamond/category/10.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond Nose Pins</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={diamondbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* PRICE CONTENT */}
+                                {activeSubMenu === "Price" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />25K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>25K-50K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>50K-1L</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>1L & Above </span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={diamondbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* OCCASION CONTENT */}
+                                {activeSubMenu === "Occasion" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={officeware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Office Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={casualware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Casual Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={mordernware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Morden Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={traditionalware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Traditional Ware</span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                {activeSubMenu === "Gender" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex gap-6 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={women} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Women</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={men} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Men</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={kids} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Kids & Teens</span></div>
+
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={diamondbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+
+                            </div>
+                            <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
+                                    <img src={dxcdesktop} alt="" className='rounded-2xl ' />
+                                    <span className='text-2xl'>Jewellery for every story your wedding holds</span>
+                                    <div className='text-red-900 w-50 '>
+                                        <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Earrings MENU */}
+                    {activeMenu === "Earrings" && (
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
+
+                                {["Category", "Price", "Occasion", "Gender", "Metal & Stone"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/category/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>All Earrings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/category/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Jhumkas</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/category/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Drop & Danglers</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/category/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Studs & Tops</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/category/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Hoop & Huggies</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={earringsbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* PRICE CONTENT */}
+                                {activeSubMenu === "Price" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/earrings/price/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />25K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/earrings/price/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>25K-50K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/earrings/price/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>50K-1L</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/earrings/price/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>1L & Above </span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={earringsbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* OCCASION CONTENT */}
+                                {activeSubMenu === "Occasion" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={officeware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Office Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={casualware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Casual Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={mordernware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Morden Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={traditionalware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Traditional Ware</span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={earringsbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Gender */}
+                                {activeSubMenu === "Gender" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex gap-6 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={women} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Women's Earrings</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={kids} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Kids & Teens</span></div>
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={earringsbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Metal */}
+                                {activeSubMenu === "Metal & Stone" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/metal-stones/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Diamond</div>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/metal-stones/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Rose Gold</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/metal-stones/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gold</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/earrings/metal-stones/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Platinium Metal</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={goldbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                            </div>
+                            <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
+                                    <img src={dxcdesktop} alt="" className='rounded-2xl ' />
+                                    <span className='text-2xl'>Jewellery for every story your wedding holds</span>
+                                    <div className='text-red-900 w-50 '>
+                                        <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Daily Wear MENU */}
+                    {activeMenu === "Daily Wear" && (
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
+
+                                {["Category", "Price", "Occasion", "Gender"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Jewellery </div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Rings</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Chains</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/4.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Mangalsutra</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/5.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Earrings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/dailywear/category/6.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>DailyWear Pendents</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={dailywearbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                                {/* PRICE CONTENT */}
+                                {activeSubMenu === "Price" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'><ChevronLeft />25K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>25K-50K</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>50K-1L</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/diamond/price/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>1L & Above </span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={dailywearbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* OCCASION CONTENT */}
+                                {activeSubMenu === "Occasion" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex justify-between m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={officeware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Office Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={casualware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Casual Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={mordernware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Morden Wear</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={traditionalware} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Traditional Ware</span></div>
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={dailywearbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                {activeSubMenu === "Gender" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='flex gap-6 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={women} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Women</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={men} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Men</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={kids} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Kids & Teens</span></div>
+
+
+                                        </div>
+                                        <div className='p-5 rounded-xl '>
+                                            <div className='bg-[#F3E8E9] w-full flex relative'>
+                                                <img src={dailywearbottom} alt="" />
+                                                <div>
+                                                    <div className='text-lg'>Jewellery for Every Moment—See It All Here!</div>
+                                                    <div className='text-sm text-gray-600'>14,000+ designs to choose from</div>
+                                                </div>
+                                                <button className='bg-red-900 text-white px-4 py-2 rounded-full m-4 absolute right-5'>View All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+
+                            </div>
+                            <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
+                                    <img src={under1} alt="" className='rounded-2xl ' />
+                                    <span className='text-2xl'>Jewellery for every story your wedding holds</span>
+                                    <div className='text-red-900 w-50 '>
+                                        <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Gemstone MENU */}
+                    {activeMenu === "Gemstone" && (
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
+
+                                {["Category"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* CATEGORY CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-200 h-123'>
+                                        <div className='grid grid-cols-3'>
+                                            <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className=' group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gemstone </div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gemstone Rings</div>
+                                                </div>
+
+                                            </div>
+                                            <div className='border-b border-r border-gray-200 flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gemstone Earrings</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/2.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Emerald Stone</div>
+                                                </div>
+                                            </div>
+                                            <div className='border-b border-gray-200  flex flex-col items-center justify-start'>
+                                                <div className='flex flex-col gap-7 py-9'>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/1.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Gemstone Pendents</div>
+                                                    <div className='group flex gap-2 hover:bg-gray-200 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={images["../assets/gemstone/3.webp"]} alt="" className='h-7 w-7 rounded-full' /></div>Ruby </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                )}
+                            </div>
+                            <div className='border-y  border-x border-x-gray-200  border-y-gray-200'>
+                                <div className='h-full w-full p-5 flex flex-col gap-3 '>
+                                    <img src={gemstonedesktop} alt="" className='rounded-2xl ' />
+                                    <span className='text-2xl'>Jewellery for every story your wedding holds</span>
+                                    <div className='text-red-900 w-50 '>
+                                        <a href="" className='flex  gap-2 relative underline'><span >Explore More </span> <MoveUpRight size={16} className='absolute bottom-1 left-24' /></a></div></div>
+                            </div>
+
+
+                        </div>
+                    )}
+
+                    {/* Daily Wear MENU */}
+                    {activeMenu === "Wedding" && (
+                        <div className="absolute top-full left-0 z-90 w-full bg-white shadow-xl flex border-t border-gray-200">
+                            <div className="flex flex-col gap-5 ps-5 pe-8 py-4 text-xl border-r border-gray-200">
+
+                                {["Category", "Community", "Metal", "Rivaah Kannada"].map((item) => (
+                                    <div
+                                        key={item}
+                                        onMouseEnter={() => setActiveSubMenu(item)}
+                                        className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
+                                        ${activeSubMenu === item
+                                                ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
+                                                : "text-gray-700 hover:bg-gray-50 border-transparent "
+                                            }`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+
+                            </div>
+                            <div className="">
+
+                                {/* category CONTENT */}
+                                {activeSubMenu === "Category" && (
+                                    <div className=' w-260 h-123'>
+                                        <div className='flex flex-wrap gap-3 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>All Rivaah</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Wedding Choker</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Wedding Haram</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Wedding Bangles </span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/5.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Wedding Diamonds</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/6.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Wedding Mangalsutra</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/category/7.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Accessories </span></div>
+
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Community CONTENT */}
+                                {activeSubMenu === "Community" && (
+                                    <div className=' w-260 h-123'>
+                                        <div className='flex flex-wrap gap-3 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Bengali Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Bihar Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Gujarti Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Kannada Bride </span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/5.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Marathi Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/6.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Marwari Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/7.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Metrio Bride </span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/6.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Tamil Bride</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/community/7.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Telugu Bride </span></div>
+
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Metal CONTENT */}
+                                {activeSubMenu === "Metal" && (
+                                    <div className=' w-260 h-123'>
+                                        <div className='flex flex-wrap gap-2 m-10'>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/metal/1.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Plain Gold</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/metal/2.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg w-30'>Plain Jewellery with Gold</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/metal/3.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Glass Kundan</span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/metal/4.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg w-40'>Jewellery with Gemstone </span></div>
+                                            <div className='flex flex-col gap-2 border border-transparent hover:border-red-900 p-2 rounded-2xl hover:shadow-xl'><img src={images["../assets/wedding/metal/5.webp"]} alt="" className='h-40 w-40 rounded-2xl ' /><span className='flex gap-0 justify-center items-center text-lg'>Plki</span></div>
+
+                                        </div>
+                                    </div>
+                                )}
+                                {/* Metal CONTENT */}
+                                {activeSubMenu === "Rivaah Kannada" && (
+                                    <div className=' w-260 h-123'>
+                                        
+                                    </div>
+                                )}
+
+
+                            </div>
 
                         </div>
                     )}
 
                 </div>
-
-                {/* ================= MOBILE EXPANDABLE MENU =================
-
-                {menuOpen && (
-
-                    <div className="md:hidden mt-4 border-t border-gray-200 py-3 z-100">
-
-                        <div className="flex flex-col">
-
-                            {categories.map((item, index) => (
-
-                                <div
-                                    key={index}
-                                    onClick={() => setMenuOpen(false)}
-                                    className="flex items-center gap-3 p-3 border-b border-gray-100 cursor-pointer hover:bg-gray-50"
-                                >
-
-                                    <img
-                                        src={item.img}
-                                        alt=""
-                                        className="h-7 w-7 object-contain"
-                                    />
-
-                                    <span className="text-sm text-gray-800">
-                                        {item.title}
-                                    </span>
-
-                                </div>
-
-                            ))}
-
-                            
-                            <div className="flex items-center justify-around py-5 text-red-900">
-
-                                <div className="flex flex-col items-center gap-1">
-                                    <Gem size={22} strokeWidth={1} />
-                                    <span className="text-xs text-gray-700">Gold</span>
-                                </div>
-
-                                <div className="flex flex-col items-center gap-1">
-                                    <Store size={22} strokeWidth={1} />
-                                    <span className="text-xs text-gray-700">Store</span>
-                                </div>
-
-                                <div className="flex flex-col items-center gap-1">
-                                    <UserRound size={22} strokeWidth={1} />
-                                    <span className="text-xs text-gray-700">Account</span>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                )} */}
 
             </header>
 

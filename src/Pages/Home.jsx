@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef ,useEffect } from 'react'
 
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
@@ -180,13 +180,14 @@ const Home = () => {
     // test section
     const [isMuted, setIsMuted] = useState(true);
     const diamondVideoRef = useRef(null);
+    const [showDiamondButton, setShowDiamondButton] = useState(false);
 
     const handleDiamondPlay = () => {
         const video = diamondVideoRef.current;
 
         if (video.paused) {
             if (playingVideoRef.current) {
-                playingVideoRef.current.pause();
+                playingVideoRef.current.play();
             }
 
             video.play();
@@ -225,14 +226,36 @@ const Home = () => {
             if (playingVideoRef.current && playingVideoRef.current !== video) {
                 playingVideoRef.current.pause();
             }
+
             video.play();
             playingVideoRef.current = video;
             setPlayingVideo(index);
+
         } else {
             video.pause();
+            playingVideoRef.current = null;
             setPlayingVideo(null);
         }
     };
+    useEffect(() => {
+        const videos = document.querySelectorAll(".carousel-card video");
+
+        videos.forEach((video, index) => {
+            const offset = (index - current + videos.length) % videos.length;
+
+            let position = offset;
+            if (position > 2) position -= videos.length;
+
+            if (position === 0) {
+                video.play();
+                playingVideoRef.current = video;
+                setPlayingVideo(index);
+            } else {
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+    }, [current]);
 
 
     return (
@@ -340,8 +363,8 @@ const Home = () => {
 
         </section>
 
-            <section className='mt-10'>
-                <div className='text-[#300708] text-2xl lg:text-[40px]  flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
+            <section className='mt-8'>
+                <div className='text-[#300708] text-2xl lg:text-[40px] flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
                 <div className=' font-medium text-gray-600 lg:text-[24px] flex justify-center items-center font-["Fraunces"]'>Explore our newly launched collection</div>
                 <div className='grid grid-cols-1 lg:grid-cols-2 mx-5 lg:mx-22 my-8 gap-2'>
                     <div className='flex justify-end items-end md:justify-center '>
@@ -355,7 +378,7 @@ const Home = () => {
             </section>
 
 
-            <section className='mt-5'>
+            <section className='mt-20'>
 
                 <div className='text-[#300708] lg:text-[40px] text-xl flex justify-center items-center font-["Fraunces"] leading-tight'>
                     Test your Diamonds. Know for sure.
@@ -365,29 +388,33 @@ const Home = () => {
                     From any jeweller. At no cost.
                 </div>
 
-                <div className="w-[80%] mx-auto flex justify-center items-center relative">
+                <div className="w-[88%] mx-auto flex justify-center items-center relative mt-9">
 
                     <video
                         ref={diamondVideoRef}
                         src="https://cdn1.fireworktv.com/medias/2026/12/8/1796725561-xtkfewsv/watermarked/720/Tanishq_Diamond_Expertise_Centre_Sachin_Desktop.mp4"
-                        className="w-full h-full object-fill cursor-pointer"
+                        className="w-full h-full object-fill cursor-pointer rounded-2xl"
                         playsInline
                         muted={isMuted}
-                        onClick={handleDiamondPlay}
+                        autoPlay
+                        onClick={() => {
+                            setShowDiamondButton(true);
+                            handleDiamondPlay();
+                        }}
                         onEnded={() => {
                             setPlayingVideo(null);
                             playingVideoRef.current = null;
+                            setShowDiamondButton(true);
                         }}
                     />
 
-                    {playingVideo !== "diamond" && (
+                    {showDiamondButton && playingVideo !== "diamond" && (
                         <button
                             onClick={handleDiamondPlay}
                             className="absolute rounded-full p-4 border border-white/40 bg-white/30 backdrop-blur-sm text-white"
                         >
                             <Play size={30} fill="white" />
                         </button>
-
                     )}
                     <button
                         onClick={() => setIsMuted(!isMuted)}
@@ -402,12 +429,12 @@ const Home = () => {
             </section>
             <section className='mt-10'>
                 <div className=' lg:text-[40px] text-xl flex justify-center items-center font-["Fraunces"] leading-tight'>Pick up where you left</div>
-                <div className=' font-medium text-gray-600 lg:text-[24px] text-center flex justify-center items-center font-["Fraunces"]'>Our products tend to sell out quickly, so don't delay in completing your purchase.</div>
+                <div className=' font-medium text-gray-500 lg:text-[26px] text-center flex justify-center items-center font-["Fraunces"]'>Our products tend to sell out quickly, so don't delay in completing your purchase.</div>
                 <div className='flex justify-center item-center mt-4'>
 
-                    <div className="w-60 group ">
-                        <div className='border border-transparent hover:border-gray-200'>
-                            <div className="relative h-80 w-full p-4 overflow-hidden hover:border-white hover:border-7">
+                    <div className="w-70 group ">
+                        <div className='border border-transparent hover:border-gray-200 mt-4'>
+                            <div className="relative h-80 w-full p-4  overflow-hidden hover:border-white hover:border-7">
 
                                 {/* First image */}
                                 <img
@@ -464,7 +491,7 @@ const Home = () => {
                 </div>
 
                 {/* Horizontal Scroll Container */}
-                <div className="w-full mt-10 overflow-x-auto overflow-y-hidden px-4 pb-3 scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:px-22 ">
+                <div className="w-full mt-10 overflow-x-auto overflow-y-hidden px-4  scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:px-22 ">
 
                     {/* Grid */}
                     <div className=" grid grid-cols-4 w-max gap-4 lg:w-full lg:gap-3 ">
@@ -494,7 +521,7 @@ const Home = () => {
             </section>
 
             {/*Trending */}
-            <section className="w-full overflow-hidden mt-10">
+            <section className="w-full overflow-hidden mt-13">
 
                 <div className='lg:text-[40px] text-xl flex justify-center items-center font-["Fraunces"] leading-tight'>
                     Trending Now
@@ -505,7 +532,7 @@ const Home = () => {
                 </div>
 
                 {/* Cards Section */}
-                <div className="mt-10 ms-4 flex flex-nowrap  gap-3 overflow-x-auto overflow-y-hidden px-4 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
+                <div className="mt-10 ms-3 lg:ms-0 flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden px-4 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
                     {trending.map(function (data, index) {
                         return (
                             <div
@@ -751,8 +778,12 @@ const Home = () => {
                                         src={data.video}
                                         className="h-full w-full object-cover cursor-pointer"
                                         playsInline
+                                        muted
                                         onClick={(e) => handleVideoClick(e, index)}
-                                        onEnded={() => setPlayingVideo(null)}
+                                        onEnded={() => {
+                                            setPlayingVideo(null);
+                                            playingVideoRef.current = null;
+                                        }}
                                     />
 
                                     {playingVideo !== index && (
@@ -962,8 +993,8 @@ const Home = () => {
             </section >
 
             {/* Gift  */}
-            < section >
-                <div className='flex flex-wrap justify-center items-center gap-3 '>
+            < section className='mt-5'>
+                <div className='flex flex-wrap justify-center items-center gap-2 '>
 
                     <div className=' relative lg:h-150 lg:w-140 h-90 w-full rounded-3xl bg-[#F3E8E9] m-3 order-2 lg:order-1'>
 
@@ -979,7 +1010,7 @@ const Home = () => {
                             <div className='mt-2 lg:mt-1 text-sm lg:text-xl text-red-900 font-semibold'>STARTING AT ₹10,000</div>
 
                             <div className='mt-8 lg:mt-10'><button className='lg:bottom-10 bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 border-1 border-red-900 flex justify-center items-center gap-4 text-xs lg:text-2xl'>Explore Now <ChevronRight /></button></div>
-                        </div>  
+                        </div>
                     </div>
 
                     <div className='relative lg:h-150 lg:w-140 h-90 w-full order-1 lg:order-2'>
@@ -991,9 +1022,9 @@ const Home = () => {
 
                         <div className='absolute md:left-60 lg:top-15 lg:left-14 top-25 left-5 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
 
-                            <img src={exchangeLogo} alt="" className='lg:w-30 w-17 lg:ms-4 md:w-25' />
+                            <img src={exchangeLogo} alt="" className='lg:w-25 w-17 lg:ms-4 md:w-25' />
 
-                            <div className='w-70 text-md lg:text-3xl lg:w-115 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-normal lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
+                            <div className='w-70 text-md lg:text-[27px] lg:w-114 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-[30px] lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
 
                             <div className='lg:mt-8 lg:mt-10'><button className='lg:bottom-10 lg:bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 lg:border-1 lg:border-yellow-600 flex  justify-center items-center gap-4 text-xs lg:text-2xl lg:text-black text-yellow-600'>Know more <ChevronRight /> </button></div>
                         </div>
@@ -1009,7 +1040,7 @@ const Home = () => {
                     Tanishq Experience
                 </div>
 
-                <div className='text-gray-400 lg:text-[25px] text-[13px] font-["Fraunces"]'>
+                <div className='text-gray-500 lg:text-[25px] text-[13px] font-["Fraunces"]'>
                     Find a Boutique or Book a Consultation
                 </div>
 
