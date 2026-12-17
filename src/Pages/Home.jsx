@@ -1,5 +1,5 @@
 
-import React, { useState, useRef ,useEffect } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
@@ -80,6 +80,7 @@ import expert from '../assets/experience/talk-to-expert.webp'
 import digigold from '../assets/experience/Digigold.webp'
 import blog from '../assets/experience/blogs.webp'
 import guide from '../assets/experience/jewellery-care-guide.webp'
+import { Link } from "react-router-dom";
 
 const Home = () => {
 
@@ -121,14 +122,14 @@ const Home = () => {
     ]
 
     const categories = [
-        { img: img1, text: "Earrings" },
-        { img: img2, text: "Finger Rings" },
-        { img: img3, text: "Pendants" },
-        { img: img4, text: "Mangalsutra" },
-        { img: img5, text: "Bracelets" },
-        { img: img6, text: "Bangles" },
-        { img: img7, text: "Chains" },
-        { img: img8, text: "View All" },]
+        { img: img1, text: "Earrings" ,link: "/earrings"},
+        { img: img2, text: "Finger Rings", link: "/rings", },
+        { img: img3, text: "Pendants", link: "/pendants", },
+        { img: img4, text: "Mangalsutra" , link: "/mangalsutra",},
+        { img: img5, text: "Bracelets" , link: "/bracelates",},
+        { img: img6, text: "Bangles" , link: "/bangles",},
+        { img: img7, text: "Chains", link: "/chains", },
+        { img: img8, text: "View All" , link: "/view all",},]
 
     // Desktop and Mobile Images
     const images = [
@@ -494,28 +495,37 @@ const Home = () => {
                 <div className="w-full mt-10 overflow-x-auto overflow-y-hidden px-4  scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:px-22 ">
 
                     {/* Grid */}
-                    <div className=" grid grid-cols-4 w-max gap-4 lg:w-full lg:gap-3 ">
+
+                    <div className="grid grid-cols-4 w-max gap-4 lg:w-full lg:gap-3">
 
                         {categories.map(function (data, index) {
                             return (
-                                <div
+                                <Link
+                                    to={data.link}
                                     key={index}
-                                    className="w-40 sm:w-44 md:w-60 lg:w-auto">
+                                    className="w-40 sm:w-44 md:w-60 lg:w-auto"
+                                >
 
-                                    <div className=" h-42 sm:h-60 md:h-72 lg:h-90 w-40 md:w-full lg:w-full rounded-xl overflow-hidden border border-gray-200 ">
+                                    <div className="h-42 sm:h-60 md:h-72 lg:h-90 w-40 md:w-full lg:w-full rounded-xl overflow-hidden border border-gray-200">
+
                                         <img
                                             src={data.img}
                                             alt={data.text}
-                                            className="h-full w-full object-cover" />
+                                            className="h-full w-full object-cover"
+                                        />
+
                                     </div>
 
-                                    <div className='text-center text-sm md:text-base lg:text-xl uppercase py-3'> {data.text} </div>
+                                    <div className="text-center text-sm md:text-base lg:text-xl uppercase py-3">
+                                        {data.text}
+                                    </div>
 
-                                </div>
+                                </Link>
                             );
                         })}
 
                     </div>
+
                 </div>
 
             </section>

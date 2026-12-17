@@ -1,6 +1,6 @@
 import logo from '../assets/logo.svg'
 import smlogo from '../assets/sm-logo.svg'
-import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft } from 'lucide-react'
+import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft, ChevronDown , MessagesSquare } from 'lucide-react'
 import jewllery from '../assets/jewllery.svg'
 import gold from '../assets/gold.svg'
 import diamond from '../assets/diamond.svg'
@@ -15,6 +15,13 @@ import { Menu, X, MoveUpRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import goldimg from '../assets/jewellery/gold-page-desktop.webp'
 import alljewel from '../assets/jewellery/all-jew-menu-bottom.webp'
+import loginbg from '../assets/login/login-star-group.svg'
+import ribbon from '../assets/login/login-ribbon-bg.svg'
+import box from '../assets/login/first-screen.webp'
+import encircle from '../assets/login/login-encircle.svg'
+import wishlist from '../assets/login/login-wishlist.svg'
+import shopping from '../assets/login/login-shopping.svg'
+import india from '../assets/login/india.svg'
 
 import jewllerys from '../assets/jewellery/1.webp'
 import ring from '../assets/jewellery/2.webp'
@@ -53,6 +60,10 @@ import dailywearbottom from '../assets/dailywear/dailywear-bottom.webp'
 import gemstonedesktop from '../assets/gemstone/gemstone-desktop.webp'
 
 const Navbar = () => {
+
+    const [login, setlogin] = useState(false)
+    const [mobile, setMobile] = useState("");
+    const [userMenu, setUserMenu] = useState(false);
 
     const images = import.meta.glob(
         "../assets/**/*.{webp,png,jpg,svg}",
@@ -158,7 +169,137 @@ const Navbar = () => {
                         <div title=''><Gem size={22} strokeWidth={1} /></div>
                         <Store size={22} strokeWidth={1} />
                         <Heart size={22} strokeWidth={1} />
-                        <UserRound size={22} strokeWidth={1} />
+                        <div
+                            className="relative hidden md:block"
+                            onMouseEnter={() => setUserMenu(true)}
+                            onMouseLeave={() => setUserMenu(false)}
+                        >
+                            <UserRound size={21} className="cursor-pointer hover:border-b-2 border-red-900" />
+
+                            {userMenu && (
+                                <div className="absolute -right-30 top-3 z-50 mt-3 w-60 rounded-xl bg-white p-3 shadow-xl ">
+                                    <div className='flex flex-col gap-2 '>
+                                        <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900' onClick={() => { setlogin(true) }}>
+
+                                            <img src={gift} alt="" className='h-7 w-7' />Log in / Sign up</div>
+                                        <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl  cursor-pointer text-lg text-black hover:text-red-900'><MessagesSquare strokeWidth={1} color='black' className='h-7 w-7 ' />Contact Us</div>
+                                    </div>
+                                </div>
+                            )}
+                            {login && (
+                                <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-3 md:p-6">
+
+                                    {/* MAIN POPUP */}
+                                    <div className="relative flex w-full max-w-[1090px] flex-col gap-5 rounded-xl bg-[#FFF1DB] md:flex-row md:gap-7 md:p-8">
+
+                                        {/* CLOSE BUTTON */}
+                                        <button
+                                            onClick={() => setlogin(false)}
+                                            className="absolute right-4 top-3 z-20 text-3xl text-gray-700 hover:text-black"
+                                        >
+                                            <X />
+                                        </button>
+
+                                        {/* LEFT PROMOTIONAL SECTION */}
+                                        <div className="hidden w-1/2 flex-col items-center justify-between rounded-2xl border border-[#D9B987] p-6 md:flex ms-9">
+                                            <img src={loginbg} alt="" className='relative' />
+                                            <div className='absolute'>
+                                                {/* PROMO IMAGE */}
+                                                <div className="flex h-fit w-fit items-center justify-center rounded-full p-3 bg-gradient-to-t from-white to-[#F2D2BD]">
+                                                    <div className='border border-[#F2D2BD] rounded-full p-1'><img
+                                                        src={box}
+                                                        alt="Tanishq welcome offer"
+                                                        className=" h-full w-full object-contain"
+                                                    /></div>
+                                                </div>
+
+                                                {/* OFFER TEXT */}
+                                                <div className='absolute top-40 -left-10 w-80'>
+                                                    <img src={ribbon} alt="" className='w-70 relative' />
+                                                    <div className="text-center absolute left-15 top-4">
+
+                                                        <p className="text-md text-gray-600 leading-[13px]">
+                                                            On your first order get
+                                                        </p>
+
+                                                        <h2 className="font-['Fraunces'] text-3xl font-bold text-[#80520E]">
+                                                            ₹500 <span className="text-2xl font-normal">off</span>
+                                                        </h2>
+
+                                                        <h3 className="mt-8 font-['Fraunces'] text-[22px] text-[#A47732]">
+                                                            And other benefits
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {/* BENEFITS */}
+                                            <div className="mt-10 absolute bottom-12 left-19 flex  flex-wrap  gap-5 text-xs text-gray-500 ">
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px] '><img src={encircle} alt="" className='w-5' /> Encircle & Tata Neu coins</span>
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'><img src={wishlist} alt="" /> Unlock wishlist</span>
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'><img src={shopping} alt="" /> Personalized shopping</span>
+                                            </div>
+
+                                        </div>
+
+                                        {/* RIGHT LOGIN SECTION */}
+                                        <div className="flex min-h-[350px] w-full flex-col justify-between rounded-2xl bg-white p-7 shadow-lg md:min-h-[355px] md:w-1/2 md:p-9 me-10">
+
+                                            {/* HEADING */}
+                                            <div>
+                                                <h2 className="font-['Fraunces'] text-2xl font-bold text-gray-700">
+                                                    Welcome to Tanishq!
+                                                </h2>
+
+                                                <p className="mt-1 text-sm text-gray-600">
+                                                    Login/Signup to get exclusive Tanishq privileges
+                                                </p>
+                                            </div>
+
+                                            {/* MOBILE INPUT AND BUTTON */}
+                                            <div className="my-8 flex w-full items-center rounded-full border border-gray-300 p-1">
+
+                                                <div className="flex items-center gap-2 border-r px-3 py-3 border-gray-200">
+                                                    <span className="text-xl"><img src={india} alt="" className='h-5 w-5 '/></span>
+                                                    <span className="text-gray-500"><ChevronDown/></span>
+                                                </div>
+
+                                                <input
+                                                    type="tel"
+                                                    maxLength={10}
+                                                    value={mobile}
+                                                    onChange={(e) => {
+                                                        setMobile(e.target.value.replace(/\D/g, ""));
+                                                    }}
+                                                    placeholder="Enter mobile number"
+                                                    required
+                                                    className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500"/>
+
+                                                <button
+                                                    disabled={mobile.length !== 10}
+                                                    className="rounded-full bg-[#A95C68] px-10 py-4 text-sm text-white transition disabled:cursor-not-allowed disabled:opacity-80">
+                                                    Request OTP
+                                                </button>
+
+                                            </div>
+
+                                            {/* TERMS */}
+                                            <p className="text-center text-xs text-gray-500 tracking-wider">
+                                                By continuing, I agree to
+                                                <a href="#" className="mx-1 text-[#873D47] underline">
+                                                    Terms of Use
+                                                </a>
+                                                &
+                                                <a href="#" className="ml-1 text-[#873D47] underline">
+                                                    Privacy Notice
+                                                </a>
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                         <div className='flex relative ' title='Cart '><ShoppingBag size={22} strokeWidth={1} /><sup className='absolute left-4 bg-red-900 h-4 w-4 rounded-full text-white flex justify-center items-center text-xs'>0</sup></div>
 
                     </div>
@@ -247,7 +388,7 @@ const Navbar = () => {
                                     key={index}
                                     onMouseEnter={() => setActiveMenu(item.title)}
                                     className={`flex items-center gap-2 cursor-pointer whitespace-nowrap text-md pt-1
-                        ${activeMenu === item.title
+                            ${activeMenu === item.title
                                             ? "font-semibold text-red-800 border-b-2 border-[#800d19]"
                                             : "text-gray-700"
                                         }`}
@@ -277,7 +418,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -425,7 +566,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -666,7 +807,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -810,7 +951,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -984,7 +1125,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -1124,7 +1265,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -1187,7 +1328,7 @@ const Navbar = () => {
                                         key={item}
                                         onMouseEnter={() => setActiveSubMenu(item)}
                                         className={`flex gap-2 h-10 w-50 justify-start px-6 items-center rounded-xl cursor-pointer transition-all duration-200
-                                        ${activeSubMenu === item
+                                            ${activeSubMenu === item
                                                 ? "border border-[#E5D4D9] bg-[#F3E8E9] text-red-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50 border-transparent "
                                             }`}
@@ -1249,7 +1390,7 @@ const Navbar = () => {
                                 {/* Metal CONTENT */}
                                 {activeSubMenu === "Rivaah Kannada" && (
                                     <div className=' w-260 h-123'>
-                                        
+
                                     </div>
                                 )}
 
