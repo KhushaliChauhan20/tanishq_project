@@ -1,6 +1,6 @@
 import logo from '../assets/logo.svg'
 import smlogo from '../assets/sm-logo.svg'
-import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft, ChevronDown , MessagesSquare } from 'lucide-react'
+import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft, ChevronDown, MessagesSquare } from 'lucide-react'
 import jewllery from '../assets/jewllery.svg'
 import gold from '../assets/gold.svg'
 import diamond from '../assets/diamond.svg'
@@ -259,8 +259,8 @@ const Navbar = () => {
                                             <div className="my-8 flex w-full items-center rounded-full border border-gray-300 p-1">
 
                                                 <div className="flex items-center gap-2 border-r px-3 py-3 border-gray-200">
-                                                    <span className="text-xl"><img src={india} alt="" className='h-5 w-5 '/></span>
-                                                    <span className="text-gray-500"><ChevronDown/></span>
+                                                    <span className="text-xl"><img src={india} alt="" className='h-5 w-5 ' /></span>
+                                                    <span className="text-gray-500"><ChevronDown /></span>
                                                 </div>
 
                                                 <input
@@ -272,7 +272,7 @@ const Navbar = () => {
                                                     }}
                                                     placeholder="Enter mobile number"
                                                     required
-                                                    className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500"/>
+                                                    className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500" />
 
                                                 <button
                                                     disabled={mobile.length !== 10}
@@ -387,19 +387,29 @@ const Navbar = () => {
                                 <div
                                     key={index}
                                     onMouseEnter={() => setActiveMenu(item.title)}
-                                    className={`flex items-center gap-2 cursor-pointer whitespace-nowrap text-md pt-1
-                            ${activeMenu === item.title
-                                            ? "font-semibold text-red-800 border-b-2 border-[#800d19]"
-                                            : "text-gray-700"
+                                    className={`group relative flex items-center gap-2 cursor-pointer whitespace-nowrap text-md pt-2 pb-2 transition-colors duration-300 ease-in-out
+        ${activeMenu === item.title
+                                            ? "font-semibold text-red-900"
+                                            : "text-gray-700 hover:text-red-900"
                                         }`}
                                 >
                                     <img
                                         src={item.img}
                                         alt=""
-                                        className="h-5 w-5 object-contain"
+                                        className="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110"
                                     />
 
-                                    <div className='text-lg'>{item.title}</div>
+                                    <div className="text-lg">{item.title}</div>
+
+                                    {/* Animated underline */}
+                                    <span
+                                        className={`absolute bottom-0 left-0 h-[2px] w-full bg-[#800d19] transition-transform duration-400 ease-in-out origin-center
+                                            ${activeMenu === item.title
+                                                ? "scale-x-100"
+                                                : "scale-x-0 group-hover:scale-x-100"
+                                            }`}
+                                    />
+
                                 </div>
                             ))}
 

@@ -40,7 +40,7 @@ const ProductDetail = () => {
                 {/* PRODUCT NAME */}
                 <section className="text-center px-4 pb-7">
 
-                    <h1 className="font-['Fraunces'] text-gray-700 text-5xl md:text-3xl">
+                    <h1 className="font-['Fraunces'] text-gray-700 text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight">
                         {product.name}
                     </h1>
 
@@ -52,9 +52,12 @@ const ProductDetail = () => {
                         Inclusive of all taxes
                     </p>
 
-                    <div className="flex justify-center gap-5 mt-4">
+                    <div className="flex justify-center items-center gap-3 sm:gap-5 mt-4">
 
-                        <button className="flex justify-center items-center gap-2 border rounded-full px-7 py-1 border-gray-200 text-red-900"><Camera size={10} />Try it on </button>
+                        <button className="flex justify-center items-center gap-2 border rounded-full px-4 sm:px-7 py-2 border-gray-200 text-red-900 text-xs sm:text-sm">
+                            <Camera size={14} />
+                            Try it on
+                        </button>
                         <button onClick={() => setWishlist(!wishlist)}>
                             <div className="h-fit w-fit rounded-full border border-gray-300 p-2"><Heart
                                 size={16}
@@ -72,15 +75,15 @@ const ProductDetail = () => {
                 </section>
 
                 {/* PRODUCT IMAGES */}
-                <section className="w-5xl mx-auto px-4 md:px-8">
+                <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8">
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
                         <div className="aspect-square bg-[#f7f7f7]">
                             <img
                                 src={product.img1}
                                 alt={product.name}
-                                className="w-full h-full object-contain p-6"
+                                className="w-full h-full object-contain p-3 sm:p-6"
                             />
                         </div>
 
@@ -88,22 +91,22 @@ const ProductDetail = () => {
                             <img
                                 src={product.img2 || product.img1}
                                 alt={product.name}
-                                className="w-full h-full object-contain p-6"
+                                className="w-full h-full object-contain p-3 sm:p-6"
                             />
                         </div>
 
                     </div>
 
-                    <div className="flex justify-center py-7 gap-5 text-xl">
+                    <div className="flex flex-wrap justify-center py-5 sm:py-7 gap-3 sm:gap-5 text-sm sm:text-xl">
                         <span>✦ {product.purity} karat</span>
-                        <span>|</span>
+                        <span className="hidden sm:inline">|</span>
                         <span>✦ {product.weight} gm</span>
                     </div>
 
                 </section>
 
                 {/* CHECK AVAILABILITY */}
-                <section className="w-5xl mx-auto px-5 md:px-8">
+                <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8">
 
                     <h3 className="text-lg mb-4 text-gray-700">
                         Check Availability
@@ -127,23 +130,33 @@ const ProductDetail = () => {
                 </section>
 
                 {/* OFFER */}
-                <section className="w-5xl mx-auto px-5 md:px-8 mt-7">
+                <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mt-6 sm:mt-7">
 
-                    <div className="border-red-200 border bg-gradient-to-r from-[#fff0d5] to-[#fff9ec] rounded-md p-5 flex justify-between items-center gap-3">
+                    <div className="border-red-200 border bg-gradient-to-r from-[#fff0d5] to-[#fff9ec] rounded-md p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 
-                        <div className="flex gap-4 justify-center items-center">
-                            <img src={img1} alt="" className="h-15 w-15" />
-                            <div><p className=" text-md leading-[13px]">
-                                This product could be yours for under <span className="font-semibold">₹6,000!*</span>
-                            </p>
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
 
-                                <p className="text-sm text-gray-500 mt-1">
-                                    When you bring 1.98 grams of 22k gold to our store. Tap to check the exact value.
+                            <img src={img1} alt="" className="h-12 w-12 sm:h-15 sm:w-15 object-contain" />
+
+                            <div>
+                                <p className="text-sm sm:text-md leading-5">
+                                    This product could be yours for under
+                                    <span className="font-semibold"> ₹6,000!*</span>
                                 </p>
-                                <p className="text-xs text-gray-500 mt-1 leading-[8px]">Terms and Conditiions applied</p></div>
+
+                                <p className="text-xs sm:text-sm text-gray-500 mt-2">
+                                    When you bring 1.98 grams of 22k gold to our store.
+                                    Tap to check the exact value.
+                                </p>
+
+                                <p className="text-xs text-gray-500 mt-2">
+                                    Terms and Conditions applied
+                                </p>
+                            </div>
+
                         </div>
 
-                        <button className="bg-[#96651d] text-white rounded-full px-9 py-3 text-xs">
+                        <button className="bg-[#96651d] text-white rounded-full px-7 sm:px-9 py-3 text-xs w-full sm:w-auto">
                             Check Value
                         </button>
 
@@ -152,14 +165,14 @@ const ProductDetail = () => {
                 </section>
 
                 {/* OFFERS */}
-                <section className="w-5xl mx-auto px-5 md:px-8 mt-7">
+                <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mt-7">
 
                     <h2 className="font-['Fraunces'] text-3xl mb-4">
                         Offers
                     </h2>
 
                     <div className="border-b border-gray-100 pb-5">
-                        <div className="border border-gray-300 rounded-2xl w-fit flex gap-5 px-5 py-3">
+                        <div className="border border-gray-300 rounded-2xl w-full sm:w-fit flex gap-3 sm:gap-5 px-4 sm:px-5 py-3">
                             <img src={tag} alt="" />
                             <div>
                                 <p className="text-lg leading-[23px] font-semibold">
@@ -184,11 +197,11 @@ const ProductDetail = () => {
                     </h2>
 
                     {/* TABS */}
-                    <div className="flex justify-center mb-8">
+                    <div className="flex justify-center mb-8 gap-2 sm:gap-4">
 
                         <button
                             onClick={() => setActiveTab("details")}
-                            className={`rounded-full px-8 py-3 text-sm ${activeTab === "details"
+                            className={`rounded-full px-4 sm:px-8 py-3 text-xs sm:text-sm ${activeTab === "details"
                                 ? "bg-[#64151a] text-white"
                                 : "border border-gray-200"
                                 }`}
@@ -198,7 +211,7 @@ const ProductDetail = () => {
 
                         <button
                             onClick={() => setActiveTab("price")}
-                            className={`rounded-full px-8 py-3 text-sm ${activeTab === "price"
+                            className={`rounded-full px-4 sm:px-8 py-3 text-xs sm:text-sm ${activeTab === "price"
                                 ? "bg-[#64151a] text-white"
                                 : "border border-gray-200"
                                 }`}
@@ -222,7 +235,7 @@ const ProductDetail = () => {
                                             METAL DETAILS
                                         </h3>
 
-                                        <div className="grid grid-cols-3 gap-3 text-sm">
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
 
                                             <div>
                                                 <p className="text-gray-400 text-xs">
