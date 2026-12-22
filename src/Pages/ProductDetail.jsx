@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
-import { Heart, Share2, ChevronDown, Camera } from "lucide-react";
+import { Heart, Share2, ChevronDown, Camera, ShoppingBag, X, Scale, Circle, Minus, Plus } from "lucide-react";
 import india from '../assets/login/india.svg'
 import img1 from '../assets/products/exchange-festival-zero.webp'
 import tag from '../assets/products/offers-tag.svg'
-
+import weight from '../assets/products/weight-brick.svg'
+import { Link } from "react-router-dom";
 const ProductDetail = () => {
 
 
@@ -17,6 +18,15 @@ const ProductDetail = () => {
     const [wishlist, setWishlist] = useState(false);
     const [activeTab, setActiveTab] = useState("details");
 
+    const [showPreference, setShowPreference] = useState(false);
+    const [quantity, setQuantity] = useState(1);
+    const [cartMessage, setCartMessage] = useState("");
+
+    const handleApply = () => {
+        console.log("Selected quantity:", quantity);
+        setShowPreference(false);
+    };
+
     if (!product || product.id !== Number(id)) {
         return (
             <div className="p-10 text-center">
@@ -25,13 +35,70 @@ const ProductDetail = () => {
             </div>
         );
     }
-
+    const grossWeight = product.weight ?? 2.003;
     const formatPrice = (price) =>
         price.toLocaleString("en-IN");
 
+    const handleAddToCart = async () => {
+
+        const userId = localStorage.getItem("userId");
+
+        // Check whether user is logged in
+        if (!userId) {
+            setCartMessage("Please login before adding products to cart.");
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `http://localhost:5000/api/cart/${userId}`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        product: {
+                            productId: `earrings-${product.id}`,
+                            name: product.name,
+                            price: product.price,
+                            image: product.img1
+                        },
+
+                        quantity: quantity
+
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setCartMessage("Product added to cart successfully!");
+
+                // Update Navbar cart counter
+                window.dispatchEvent(new Event("cartUpdated"));
+
+            } else {
+                setCartMessage(data.message);
+            }
+
+        } catch (error) {
+
+            console.log(error);
+            setCartMessage("Unable to add product to cart.");
+
+        }
+    };
+
+
     return (
         <>
-            <div className="w-full bg-white text-[#300708] pb-12">
+            <div className="w-full bg-white text-[#300708] pb-12 mt-22 lg:mt-0">
                 {/* BREADCRUMB */}
                 <div className="px-5 md:px-12 py-5 text-sm text-gray-500">
                     Home &gt; Products &gt; {product.name}
@@ -325,8 +392,159 @@ const ProductDetail = () => {
                     </div>
 
                 </section>
+                <section className="flex justify-center items-center">
+                    <div className="h-15 lg:w-170 w-full absolute fixed flex lg:bottom-5 bottom-0 lg:border border-gray-300 items-center justify-between z-10 bg-white rounded-xl p-2">
+                        <div className="border-r border-gray-200 w-fit px-2 h-fit text-xl hidden lg:block">₹ {formatPrice(product.price)}</div>
+                        <div className="w-95  border-r border-gray-200 px-2 hidden lg:block" onClick={() => setShowPreference(true)}>
+                            <div className="bg-gray-100 w-full flex justify-between py-1 px-1 ">
+                                <span className="flex gap-3 "><img src={weight} alt="" className="w-5" />Weight:{grossWeight} g</span>
+                                <ChevronDown className="float-end " />
+                            </div>
+                        </div>
+                        <div className="lg:w-fit lg:h-fit w-full h-full">
+                            <button
+                                onClick={handleAddToCart}
+                                className="lg:w-fit w-full flex justify-center items-center gap-2 rounded-full bg-[#64151a] px-3 py-3 text-xs text-white sm:px-5 sm:text-sm">
+                                <ShoppingBag size={16} />
+                                <span className="text-xl">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </section >
 
-            </div>
+
+
+                {/* CHOOSE PREFERENCE POPUP */}
+
+                {showPreference && (
+
+                    <section className="fixed inset-0 z-[200] flex justify-end">
+
+                        {/* BACKGROUND OVERLAY */}
+                        <div
+                            onClick={() => setShowPreference(false)}
+                            className="absolute inset-0 bg-black/10 backdrop-blur-sm"
+                        ></div>
+
+                        {/* POPUP PANEL */}
+                        <div className="relative z-10 flex h-full w-full flex-col bg-white shadow-2xl sm:w-[75%] lg:w-[50%]">
+
+                            {/* HEADER */}
+                            <div className="flex items-center justify-between px-6 py-5">
+
+                                <h2 className="font-['Fraunces'] text-2xl text-black">
+                                    Choose your{" "}
+                                    <span className="font-semibold text-[#873D47]">
+                                        Preference
+                                    </span>
+                                </h2>
+
+                                <button
+                                    onClick={() => setShowPreference(false)}
+                                    className="rounded-full bg-gray-50 p-2 hover:bg-gray-100"
+                                >
+                                    <X size={20} />
+                                </button>
+
+                            </div>
+
+                            {/* CONTENT */}
+                            <div className="flex-1 overflow-y-auto px-6">
+
+                                {/* GROSS WEIGHT */}
+                                <div className="mb-8">
+
+                                    <div className="mb-4 flex items-center gap-2">
+
+                                        <Scale size={18} className="text-[#B77A20]" />
+
+                                        <h3 className="font-semibold text-gray-600">
+                                            Gross Weight
+                                        </h3>
+
+                                    </div>
+
+                                    <div className="inline-flex rounded-2xl bg-[#B77D80] px-5 py-3 text-sm font-semibold text-white">
+                                        {grossWeight} g
+                                    </div>
+
+                                </div>
+
+                                {/* QUANTITY */}
+                                <div>
+
+                                    <div className="mb-4 flex items-center gap-2">
+
+                                        <Circle size={17} className="text-[#873D47]" />
+
+                                        <h3 className="font-semibold text-gray-600">
+                                            Quantity (No’s)
+                                        </h3>
+
+                                    </div>
+
+                                    <div className="flex w-fit items-center gap-5 rounded-full border border-gray-200 px-4 py-2">
+
+                                        <button
+                                            onClick={() =>
+                                                setQuantity(prev => Math.max(1, prev - 1))
+                                            }
+                                            disabled={quantity === 1}
+                                            className="text-[#873D47] disabled:opacity-40"
+                                        >
+                                            <Minus size={17} />
+                                        </button>
+
+                                        <span className="min-w-3 text-center text-sm font-medium">
+                                            {quantity}
+                                        </span>
+
+                                        <button
+                                            onClick={() => setQuantity(prev => prev + 1)}
+                                            className="text-[#873D47]"
+                                        >
+                                            <Plus size={17} />
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            {/* APPLY BUTTON */}
+                            <div className="sticky bottom-0 bg-white px-6 py-4">
+
+                                <button
+                                    onClick={handleApply}
+                                    className="flex w-full items-center justify-between rounded-full bg-[#7D2025] px-6 py-4 text-white transition hover:bg-[#64151A]"
+                                >
+
+                                    <span className="font-semibold">
+                                        Apply
+                                    </span>
+
+                                    <span className="text-xl">
+                                        ›
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                )}
+                {cartMessage && (
+                    <p className="fixed bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-white px-5 py-3 text-center text-sm text-green-700 shadow-lg">
+                        {cartMessage}
+                    </p>
+                )}
+
+
+            </div >
 
         </>
     )

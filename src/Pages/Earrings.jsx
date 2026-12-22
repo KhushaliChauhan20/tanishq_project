@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import similar from '../assets/similar-icon.svg'
 import tryit from '../assets/tryit-icon.svg'
 import {
@@ -9,6 +9,7 @@ import {
     X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+
 
 // Automatically import all earring images from your assets folder
 const images = import.meta.glob(
@@ -86,6 +87,14 @@ const Earrings = () => {
     const [sortBy, setSortBy] = useState("Best Matches");
     const [wishlist, setWishlist] = useState([]);
 
+    useEffect(() => {
+        const savedWishlist = JSON.parse(
+            localStorage.getItem("wishlist")
+        ) || [];
+
+        setWishlist(savedWishlist);
+    }, []);
+
     const toggleFilter = (filter) => {
         setSelectedFilters((prev) =>
             prev.includes(filter)
@@ -94,14 +103,42 @@ const Earrings = () => {
         );
     };
 
-    const toggleWishlist = (id) => {
-        setWishlist((prev) =>
-            prev.includes(id)
-                ? prev.filter((item) => item !== id)
-                : [...prev, id]
+    const toggleWishlist = (product) => {
+        const productId = `earrings-${product.id}`;
+
+        const isWishlisted = wishlist.some(
+            (item) => item.productId === productId
+        );
+
+        let updatedWishlist;
+
+        if (isWishlisted) {
+            // Remove product
+            updatedWishlist = wishlist.filter(
+                (item) => item.productId !== productId
+            );
+        } else {
+            // Add product
+            updatedWishlist = [
+                ...wishlist,
+                {
+                    productId,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.img1,
+                    category: "Earrings"
+                }
+            ];
+        }
+
+        setWishlist(updatedWishlist);
+
+        localStorage.setItem(
+            "wishlist",
+            JSON.stringify(updatedWishlist)
         );
     };
-
     const sortedProducts = [...products].sort((a, b) => {
         if (sortBy === "Price: Low to High") {
             return a.price - b.price;
@@ -240,8 +277,7 @@ const Earrings = () => {
 
                             <button
                                 onClick={() => setSelectedFilters([])}
-                                className="mt-5 underline text-sm"
-                            >
+                                className="mt-5 underline text-sm">
                                 Clear All
                             </button>
                         </div>
@@ -292,7 +328,7 @@ const Earrings = () => {
                                                     </div>
                                                 </div>
 
-                                                <Heart fill='white' strokeWidth={1} className=' h-5 w-5  absolute top-3 z-30 right-3' />
+
                                             </div>
                                         </Link>
                                     ) : (
@@ -310,17 +346,23 @@ const Earrings = () => {
 
                                     {/* WISHLIST BUTTON */}
                                     <button
-                                        onClick={() => toggleWishlist(product.id)}
-                                        className="absolute top-4 right-4 text-white drop-shadow-md hover:scale-110 transition"
+                                        type="button"
+                                        onClick={() => toggleWishlist(product)}
+                                        className="absolute top-4 right-4 z-40 hover:scale-110 transition-transform duration-300"
                                     >
                                         <Heart
                                             size={23}
                                             fill={
-                                                wishlist.includes(product.id)
-                                                    ? "#8b1e2d"
-                                                    : "white"
+                                                wishlist.some(
+                                                    (item) => item.productId === `earrings-${product.id}`
+                                                ) ? "red" : "white"
                                             }
-                                            stroke="white"
+                                            stroke={
+                                                wishlist.some(
+                                                    (item) => item.productId === `earrings-${product.id}`
+                                                ) ? "red" : "white"
+                                            }
+                                            strokeWidth={1.5}
                                         />
                                     </button>
                                 </div>

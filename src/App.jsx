@@ -4,7 +4,9 @@ import Home from "./Pages/Home"
 import LiveChat from "./Pages/LiveChat"
 import Earrings from "./Pages/Earrings"
 import ProductDetail from "./Pages/ProductDetail"
+import Wishlist from "./Pages/Wishlist"
 import { Routes ,Route} from "react-router-dom"
+import Cart from "./Pages/Cart";
 function App() {
 
   return (
@@ -14,7 +16,9 @@ function App() {
     <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/earrings" element={<Earrings />} />
+        <Route path="/wishlist" element={<Wishlist/>}/>
         <Route path="/product-details/:id" element={<ProductDetail />} />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
     <Footer/>
     <LiveChat/>
