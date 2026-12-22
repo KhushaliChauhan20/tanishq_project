@@ -134,12 +134,11 @@ const Navbar = () => {
                 localStorage.setItem("userId", data.user.id);
 
                 localStorage.setItem("username", data.user.username);
-
                 setMessage(data.message);
                 setMessageType("success");
-
+                setlogin(false)
                 navigate("/");
-
+            
             } else {
                 setMessage(data.message);
                 setMessageType("error");
@@ -571,7 +570,7 @@ const Navbar = () => {
 
 
                 {/* ================= MOBILE HEADER ================= */}
-                <div className="fixed top-0 left-0 z-[100] bg-white w-full px-4 pb-3 shadow-xl">
+                <div className="fixed top-0 left-0 z-[100] bg-white w-full px-4 pb-2 shadow-xl">
 
                     {/* Mobile header */}
                     <div className="flex lg:hidden items-center">
@@ -594,7 +593,7 @@ const Navbar = () => {
                             <Heart size={21} />
                             <UserRound size={21} className="hidden md:block" />
                             <Link to="/cart" className="flex relative" title="Cart">
-                                <ShoppingBag size={22} strokeWidth={1} />
+                                <ShoppingBag size={22} strokeWidth={2} />
 
                                 <sup className="absolute left-4 bg-red-900 h-4 w-4 rounded-full text-white flex justify-center items-center text-xs">
                                     {cartCount}
@@ -605,20 +604,18 @@ const Navbar = () => {
                     </div>
 
                     {/* Mobile search */}
-                    <div className="flex lg:hidden mt-3 border border-gray-300 rounded-xl px-3 py-4 items-center gap-3">
+                    <div className="flex lg:hidden border border-gray-300 rounded-xl px-3 py-3 items-center gap-3">
                         <Search size={20} />
                         <input
                             type="text"
                             placeholder="Search for gold Jewellery"
                             className="flex-1 min-w-0 focus:outline-none text-sm"
                         />
-                        <Camera size={20} />
-                        <Mic size={20} />
+                        <Camera size={20} color='maroon' />
+                        <Mic size={20} color='maroon' />
                     </div>
 
-                    {/* Expandable mobile menu */}
-                    {/* Full screen mobile menu */}
-                    {/* Expandable mobile menu */}
+
                     {/* Expandable mobile menu */}
                     {menuOpen && (
                         <div className="lg:hidden fixed inset-0 z-[110] bg-white overflow-y-auto">

@@ -433,8 +433,8 @@ const Home = () => {
                 <div className=' font-medium text-gray-500 lg:text-[26px] text-center flex justify-center items-center font-["Fraunces"]'>Our products tend to sell out quickly, so don't delay in completing your purchase.</div>
                 <div className='flex justify-center item-center mt-4'>
 
-                    <div className="w-70 group ">
-                        <div className='border border-transparent hover:border-gray-200 mt-4'>
+                    <div className="w-80 group border border-gray-200 px-5 py-4 shadow-lg">
+                        <div className='border border-transparent  mt-4'>
                             <div className="relative h-80 w-full p-4  overflow-hidden hover:border-white hover:border-7">
 
                                 {/* First image */}

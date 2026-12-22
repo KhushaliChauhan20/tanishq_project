@@ -6,6 +6,9 @@ import img1 from '../assets/products/exchange-festival-zero.webp'
 import tag from '../assets/products/offers-tag.svg'
 import weight from '../assets/products/weight-brick.svg'
 import { Link } from "react-router-dom";
+import { ToastContainer, toast } from 'react-toastify';
+import "react-toastify/dist/ReactToastify.css";
+
 const ProductDetail = () => {
 
 
@@ -50,7 +53,6 @@ const ProductDetail = () => {
         }
 
         try {
-
             const response = await fetch(
                 `http://localhost:5000/api/cart/${userId}`,
                 {
@@ -78,11 +80,9 @@ const ProductDetail = () => {
             const data = await response.json();
 
             if (response.ok) {
-                setCartMessage("Product added to cart successfully!");
+                toast.success("Product added to cart successfully!");
 
-                // Update Navbar cart counter
                 window.dispatchEvent(new Event("cartUpdated"));
-
             } else {
                 setCartMessage(data.message);
             }
@@ -94,7 +94,6 @@ const ProductDetail = () => {
 
         }
     };
-
 
     return (
         <>
@@ -403,10 +402,12 @@ const ProductDetail = () => {
                         </div>
                         <div className="lg:w-fit lg:h-fit w-full h-full">
                             <button
-                                onClick={handleAddToCart}
+                                onClick=
+                                {handleAddToCart}
                                 className="lg:w-fit w-full flex justify-center items-center gap-2 rounded-full bg-[#64151a] px-3 py-3 text-xs text-white sm:px-5 sm:text-sm">
                                 <ShoppingBag size={16} />
-                                <span className="text-xl">Add to Cart</span>
+                                <span className="text-xl" >Add to Cart</span>
+
                             </button>
                         </div>
                     </div>
@@ -545,7 +546,11 @@ const ProductDetail = () => {
 
 
             </div >
-
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                theme="light"
+            />
         </>
     )
 }

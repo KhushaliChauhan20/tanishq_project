@@ -20,29 +20,26 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        console.log("Stored password type:", typeof user.password);
-
         if (Number(password) !== Number(user.password)) {
             return res.status(401).json({
                 message: "Incorrect password"
             });
         }
 
-        res.json({
+        return res.status(200).json({
             message: "Login successful",
-            
-
             user: {
                 id: user._id,
                 username: user.username
             }
         });
 
-    }
-    catch (error) {
+    } catch (error) {
         console.error("Login error:", error);
-        setMessage("Unable to connect to server: " + error.message);
-        setMessageType("error");
+
+        return res.status(500).json({
+            message: "Server error: " + error.message
+        });
     }
 });
 

@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Trash2, ShoppingBag, MapPin, X } from "lucide-react";
 import banner from '../assets/products/cart-neu-coin-banner.webp'
@@ -35,8 +34,6 @@ function Cart() {
             const data = await response.json();
 
             if (response.ok) {
-                fetchCart();
-
                 window.dispatchEvent(new Event("cartUpdated"));
             } else {
                 console.log(data.message);
@@ -70,9 +67,6 @@ function Cart() {
             if (response.ok) {
                 setCartItems(data.items || []);
                 window.dispatchEvent(new Event("cartUpdated"));
-
-                // Refresh cart products
-                fetchCart();
 
             } else {
                 setMessage(data.message);
@@ -125,9 +119,9 @@ function Cart() {
 
 
     return (
-        <div className="min-h-screen bg-white pb-28 pt-24 mt-20 lg:mt-0">
+        <div className="min-h-screen bg-white pb-28 pt-24 mt-20 lg:mt-0 mx-auto">
 
-            <div className="mx-auto grid w-6xl grid-cols-1 gap-6 px-4 lg:grid-cols-[2fr_0.9fr]">
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-4 lg:grid-cols-[2fr_0.9fr]">
 
                 {/* LEFT SECTION */}
                 <div>
@@ -139,17 +133,16 @@ function Cart() {
 
                     <div className="mb-10 flex gap-1 lg:gap-3 flex-row">
 
-                        <select className="h-12 rounded-lg border border-gray-300 px-4 w-fit lg:w-1/3 text-gray-600">
+                        <select className="h-12 rounded-lg border border-gray-300 px-2 w-fit lg:w-1/3 text-gray-600">
                             <option className="text-gray-900"> India</option>
                         </select>
 
                         <div className="relative flex justify-center items-center border rounded-lg border-gray-300 lg:w-full w-43 gap-0 overflow-hidden">
-                            <div className="absolute left-0 rounded-2xl h-full lg:w-10 w-5 flex items-center lg:px-2" ><MapPin fill="gray" color="white" strokeWidth={2}  /></div>
+                            <div className="absolute left-0 rounded-2xl h-full lg:w-10 w-5 flex items-center lg:px-2" ><MapPin fill="gray" color="white" strokeWidth={2} /></div>
                             <input
                                 type="text"
                                 placeholder="Enter Pincode"
-                                className="absolute lg:h-12 lg:w-full w-37 lg:left-10  right-0 flex-1 outline-none focus:border-[#800d19] lg:bg-gradient-to-l from-[#FCEEF1] to-transparent"
-                            /></div>
+                                className="absolute lg:h-12 lg:w-full w-33 lg:left-10 right-0 flex-1 outline-none focus:border-[#800d19] lg:bg-gradient-to-l from-[#FCEEF1] to-transparent" /></div>
 
                         <button className="text-sm font-medium text-[#64151a]">
                             Check
@@ -197,11 +190,8 @@ function Cart() {
 
                                             {/* Remove */}
                                             <button
-                                                onClick={() =>
-                                                    handleRemove(item.productId)
-                                                }
-                                                className="text-gray-500 hover:text-red-700  h-fit p-1 rounded-full bg-gray-100"
-                                            >
+                                                onClick={() => removeProduct(item.productId)}
+                                                className="text-gray-500 hover:text-red-700 h-fit p-1 rounded-full bg-gray-100">
                                                 <X size={15} color="black" strokeWidth={3} />
                                             </button>
 
@@ -272,13 +262,12 @@ function Cart() {
                             { txt: "Secure Delivery", img: delivery, subtxt: "by our trusted partners" },
                             { txt: "Easy & Secure Payments", img: payment, subtxt: "backed by the trust of TATA" }
                         ].map((text) => (
-                            <div key={text.txt} className="flex min-h-16 items-center justify-start rounded border border-[#a8797b] px-1 py-4 text-center gap-2">
-                                <img src={text.img} alt="" className="h-10 w-10" />
+                            <div key={text.txt} className="flex h-16 lg:w-full w-74 items-center justify-start rounded border border-[#a8797b] px-1 py-4 text-center gap-2">
+                                <img src={text.img} alt="" className="h-10 lg:w-10 w-15" />
                                 <div className="text-[15px]">
                                     <div className="text-start font-['IBM_Plex_Sans']">{text.txt} </div>
                                     <div className="text-gray-500 text-xs font-['IBM_Plex_Sans']">{text.subtxt}</div>
                                 </div>
-
                             </div>
 
                         ))}
@@ -291,31 +280,30 @@ function Cart() {
                 <div className="space-y-5">
 
                     {/* Login Rewards */}
-                    <div className="rounded-lg bg-[#fff7e9]  text-center shadow-xl">
+                    <div className="rounded-lg lg:w-90 lg:h-fit w-75 lg:h-30 bg-[#fff7e9] text-center shadow-xl overflow-hidden">
 
                         <div className="font-semibold text-[#64151a] relative">
-                            <img src={banner} alt="" className="w-full h-full object-cover" />
+                            <img src={banner} alt="" className="lg:w-full lg:h-fit w-80 h-full object-cover" />
 
-                            <div className="absolute top-5 right-0">
-                                <p className="underline text-red-900">Login/Sign Up</p>
-                                <p className="mt-2 text-sm w-40 text-black ">
+                            <div className="absolute top-5 left-39 lg:left-47 lg:right-0">
+                                <p className="underline text-red-900 lg:text-md text-sm">Login/Sign Up</p>
+                                <p className="mt-2 text-xs lg:w-40 w-34 text-black lg:text-sm">
                                     To Unlock Exclusive Rewards With
                                 </p>
-                                <div className="bg-[#ffe49980] h-7 flex text-black">
-                                    <div className="text-[12px] flex justify-center items-center font-thin font-['IBM_Plex_Sans']"><img src={encircle} alt="" className="h-3 w-3" />Encircle Points &</div>
-                                    <div className="text-[12px] flex justify-center items-center font-thin font-['IBM_Plex_Sans']"><img src={neu} alt="" className="h-3 w-3" />Neucoins</div>
+                                <div className="bg-[#ffe49980] mt-2 h-7 flex text-black">
+                                    <div className="lg:text-[12px] text-[10px] flex justify-center items-center font-thin font-['IBM_Plex_Sans']"><img src={encircle} alt="" className="h-3 w-3" />Encircle Points &</div>
+                                    <div className="lg:text-[12px] text-[10px] flex justify-center items-center font-thin font-['IBM_Plex_Sans']"><img src={neu} alt="" className="h-3 w-3" />Neucoins</div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
 
                     {/* Order Summary */}
-                    <h2 className="mb-5 font-medium">
+                    <h2 className="mb-5 font-medium text-lg lg:mt-16">
                         Order Summary
                     </h2>
-                    <div className="rounded-lg border border-gray-200 ">
-                        <div className="h-full w-full bg-gray-100 p-2">
+                    <div className="rounded-lg border border-gray-200 w-73 lg:w-90">
+                        <div className="lg:h-full lg:w-full bg-gray-100 p-2">
                             <div className=" rounded-lg p-3 text-lg bg-white border border-gray-300 font-['IBM_Plex_Sans']">
                                 Apply Coupon code / Promo Code
                             </div>
@@ -344,7 +332,6 @@ function Cart() {
                                     <span className="text-green-600">FREE</span>
                                 </div>
 
-                                <hr />
 
                                 <div className="flex justify-between font-semibold font-['IBM_Plex_Sans']">
                                     <span>TOTAL (Incl of all Taxes.)</span>
@@ -357,6 +344,11 @@ function Cart() {
                                     </span>
                                 </div>
 
+                                <div className="flex justify-between font-semibold text-[#3e3e3e] font-['IBM_Plex_Sans']">
+                                    <span>You Save</span>
+                                    <span className="text-gray-800">+ ₹ 0</span>
+                                </div>
+
                             </div>
                         </div>
 
@@ -367,27 +359,38 @@ function Cart() {
             </div>
 
             {/* FIXED BOTTOM BAR */}
-            <div className="fixed bottom-0 left-0 z-10 w-full  bg-white px-4 py-4 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.1)]">
+            <div className="fixed bottom-0 left-0 right-0 z-10 w-full bg-white px-4 py-4 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.1)]">
 
-                <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+                <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
 
-                    <div className="flex">
-                        <p className=" text-gray-500 flex">
-                            <span className="text-2xl text-black">Total&nbsp;</span> <span className="text-md flex items-end"> ({cartItems.length} item(s)) <span className="text-black font-bold text-2xl ">:&nbsp;</span></span>
+                    <div className="flex lg:flex-row flex-col">
+
+                        <p className="text-gray-500 flex order-2 lg:order-1">
+
+                            <span className="lg:text-2xl text-lg text-black hidden lg:block">
+                                Total&nbsp;
+                            </span>
+
+                            <span className="text-md flex items-end">
+                                ({cartItems.length} item(s))
+
+                                <span className="text-black font-bold text-2xl hidden lg:block">
+                                    :&nbsp;
+                                </span>
+                            </span>
+
                         </p>
 
-                        <p className="text-2xl">
+                        <p className="lg:text-2xl text-md order-1 lg:order-2">
                             ₹ {cartItems.reduce(
-                                (total, item) =>
-                                    total + item.price * item.quantity,
+                                (total, item) => total + item.price * item.quantity,
                                 0
                             ).toLocaleString("en-IN")}
                         </p>
+
                     </div>
 
-                    <button
-                        className="rounded-full bg-[#800d19] px-10 py-3 text-sm font-semibold text-white hover:bg-[#64151a] sm:px-20 font-['IBM_Plex_Sans']"
-                    >
+                    <button className="rounded-full bg-[#800d19] lg:px-10 px-5 py-3 text-[15px] lg:text-sm lg:font-semibold text-white hover:bg-[#64151a] font-['IBM_Plex_Sans']">
                         Proceed to Checkout
                     </button>
 
@@ -395,7 +398,7 @@ function Cart() {
 
             </div>
 
-        </div>
+        </div >
     );
 }
 

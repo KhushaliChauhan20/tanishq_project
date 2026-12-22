@@ -9,14 +9,14 @@ const LiveChat = () => {
     <>
      {cross && (
        <div className=' '>
-        <div className='z-10 overflow-hidden fixed right-5 bottom-32 rounded-full px-2 py-1 w-41 flex bg-gray-200 text-gray-800 text-sm justify-between items-center px-3 tracking-wide'>
+        <div className='z-10 overflow-hidden fixed right-5 lg:bottom-32 bottom-36 rounded-full px-2 py-1 w-41 flex bg-gray-200 text-gray-800 text-sm justify-between items-center px-3 tracking-wide'>
           How can I help you? <X color='black' strokeWidth={3} size={14} className='' onClick={() => {
             setlivechat(true);
             setcross(false);
         }}  /></div>
 
-        <div className='z-10 overflow-hidden fixed right-5 bottom-10'>
-          <img src={img1} alt="" className=' h-20 w-20 rounded-full ' /></div>
+        <div className='z-10 overflow-hidden fixed right-5 lg:bottom-10 bottom-16'>
+          <img src={img1} alt="" className=' lg:h-20 lg:w-20 h-17 w-17 rounded-full ' /></div>
       </div>
      )}
 
@@ -25,7 +25,7 @@ const LiveChat = () => {
             setlivechat(false);
             setcross(true);
         }}>
-          <div className='rotate-90 z-10 overflow-hidden fixed bottom-30 -right-7 bg-red-900 text-white h-fit w-fit rounded-b-lg p-2 text-md '>Live Chat</div>
+          <div className='rotate-90 z-10 overflow-hidden fixed lg:bottom-30 bottom-25 -right-7 bg-red-900 text-white h-fit w-fit rounded-b-lg p-2 text-md '>Live Chat</div>
         </div>
       )}
     </>
