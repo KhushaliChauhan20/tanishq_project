@@ -1,6 +1,6 @@
 import logo from '../assets/logo.svg'
 import smlogo from '../assets/sm-logo.svg'
-import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft, MessagesSquare, Lock } from 'lucide-react'
+import { Search, Camera, Mic, Gem, Store, Heart, UserRound, ShoppingBag, ChevronLeft, MessagesSquare, Lock, CircleUserRound } from 'lucide-react'
 import jewllery from '../assets/jewllery.svg'
 import gold from '../assets/gold.svg'
 import diamond from '../assets/diamond.svg'
@@ -23,6 +23,9 @@ import wishlist from '../assets/login/login-wishlist.svg'
 import shopping from '../assets/login/login-shopping.svg'
 import goldBanner from '../assets/mobile/rivaah-gold-mobile.webp'
 import festiveBanner from '../assets/mobile/festive-picks-mobile.webp'
+import { ToastContainer, toast } from 'react-toastify';
+import "react-toastify/dist/ReactToastify.css";
+
 
 import jewllerys from '../assets/jewellery/1.webp'
 import ring from '../assets/jewellery/2.webp'
@@ -65,6 +68,13 @@ import bags from '../assets/mobile/promotion-slot-icon.svg'
 
 const Navbar = () => {
     const navigate = useNavigate();
+
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    useEffect(() => {
+        const userId = localStorage.getItem("userId");
+        setIsLoggedIn(!!userId);
+    }, []);
 
     const [cartCount, setCartCount] = useState(0);
     useEffect(() => {
@@ -109,7 +119,8 @@ const Navbar = () => {
     const [password, setPassword] = useState("");
 
     const [message, setMessage] = useState("");
-    const [messageType, setMessageType] = useState(""); const handleLogin = async () => {
+    const [messageType, setMessageType] = useState("");
+    const handleLogin = async () => {
         try {
             setMessage("");
 
@@ -130,24 +141,19 @@ const Navbar = () => {
             const data = await response.json();
 
             if (response.ok) {
-
                 localStorage.setItem("userId", data.user.id);
+                localStorage.setItem("user", JSON.stringify(data.user));
 
-                localStorage.setItem("username", data.user.username);
-                setMessage(data.message);
-                setMessageType("success");
-                setlogin(false)
-                navigate("/");
-            
+                setIsLoggedIn(true);
+                setPassword("");
+                setlogin(false);
             } else {
-                setMessage(data.message);
-                setMessageType("error");
+                alert(data.message);
             }
 
         } catch (error) {
-            setMessage("Unable to connect to server");
-            setMessageType("error");
-            console.log(error);
+            console.error("Login error:", error);
+            alert("Unable to connect to server");
         }
     };
 
@@ -379,9 +385,20 @@ const Navbar = () => {
                             {userMenu && (
                                 <div className="absolute -right-30 top-3 z-50 mt-3 w-60 rounded-xl bg-white p-3 shadow-xl ">
                                     <div className='flex flex-col gap-2 '>
-                                        <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900' onClick={() => { setlogin(true) }}>
+                                        <div className='group flex gap-1 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900'>
 
-                                            <img src={gift} alt="" className='h-7 w-7' />Log in / Sign up</div>
+                                            <div>
+                                                {isLoggedIn ? (
+                                                    <button onClick={() => navigate("/profile")} className='flex gap-2 justify-center items-center'>
+                                                       <CircleUserRound size={25} strokeWidth={1}  /> View Profile
+                                                    </button>
+                                                ) : (
+                                                    <button onClick={() => setlogin(true)} className='flex gap-2 justify-center items-center'>
+                                                        <span><img src={gift} /></span>Login / Register
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
                                         <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl  cursor-pointer text-lg text-black hover:text-red-900'><MessagesSquare strokeWidth={1} color='black' className='h-7 w-7 ' />Contact Us</div>
                                     </div>
                                 </div>
@@ -1823,6 +1840,11 @@ const Navbar = () => {
                 </div>
 
             </header>
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                theme="light"
+            />
 
         </>
     )

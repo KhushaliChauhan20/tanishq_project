@@ -28,6 +28,54 @@ const Wishlist = () => {
         );
     };
 
+
+    const moveToCart = async (product) => {
+        const userId = localStorage.getItem("userId");
+
+        if (!userId) {
+            alert("Please login first!");
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `http://localhost:5000/api/cart/${userId}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        product: {
+                            productId: product.productId,
+                            name: product.name,
+                            price: product.price,
+                            image: product.image
+                        },
+                        quantity: 1
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                removeWishlist(product.productId);
+
+                window.dispatchEvent(new Event("cartUpdated"));
+
+                alert("Product added to cart successfully!");
+            } else {
+                alert(data.message || "Unable to add product to cart.");
+            }
+
+        } catch (error) {
+            console.log("Add to cart error:", error);
+            alert("Unable to connect to server.");
+        }
+    };
+
+
     return (
         <div className="px-5 md:px-12 lg:px-[6.5%] py-10 text-[#300708]">
 
@@ -89,14 +137,12 @@ const Wishlist = () => {
                             <p className="text-lg mt-2">
                                 ₹ {Number(product.price).toLocaleString("en-IN")}
                             </p>
-
                             <button
-                                onClick={() => removeWishlist(product.productId)}
-                                className="flex items-center gap-2 text-sm text-red-700 mt-3">
-                                <Trash2 size={16} />
-                                Remove from Wishlist
+                                onClick={() => moveToCart(product)}
+                                className="bg-red-900 text-white rounded-full px-5 py-2"
+                            >
+                                Add to cart
                             </button>
-
                         </div>
 
                     ))}

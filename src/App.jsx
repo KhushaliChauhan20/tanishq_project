@@ -7,6 +7,7 @@ import ProductDetail from "./Pages/ProductDetail"
 import Wishlist from "./Pages/Wishlist"
 import { Routes, Route } from "react-router-dom"
 import Cart from "./Pages/Cart";
+import Profile from './Pages/Profile'
 import OfferPopup from "./Pages/OfferPopup";
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/product-details/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/profile" element={<Profile/>}/>
       </Routes>
       <OfferPopup />
       <Footer />

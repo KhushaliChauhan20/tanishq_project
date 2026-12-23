@@ -7,7 +7,7 @@ const OfferPopup = () => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setShowPopup(true);
-        },  30 * 1000); // 2 minutes
+        },  30 * 1000); 
 
         return () => clearTimeout(timer);
     }, []);

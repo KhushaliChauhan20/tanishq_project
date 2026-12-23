@@ -8,6 +8,7 @@ router.post("/login", async (req, res) => {
 
         console.log("Entered username:", username);
 
+        
         const user = await User.findOne({
             username: username.trim()
         });
@@ -39,6 +40,39 @@ router.post("/login", async (req, res) => {
 
         return res.status(500).json({
             message: "Server error: " + error.message
+        });
+    }
+});
+
+router.put("/update-username/:id", async (req, res) => {
+    try {
+        const { username } = req.body;
+
+        const updatedUser = await User.findByIdAndUpdate(
+            req.params.id,
+            { username: username.trim() },
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Username updated successfully",
+            user: {
+                id: updatedUser._id,
+                username: updatedUser.username
+            }
+        });
+
+    } catch (error) {
+        console.log("Update username error:", error);
+
+        res.status(500).json({
+            message: error.message
         });
     }
 });

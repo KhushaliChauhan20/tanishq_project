@@ -47,6 +47,7 @@ function Cart() {
     const [cartItems, setCartItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
     const userId = localStorage.getItem("userId");
 
