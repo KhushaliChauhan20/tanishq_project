@@ -15,6 +15,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/users", require("./Routes/UserRoutes"));
 app.use("/api/cart", require("./Routes/cartRoutes"));
+app.use("/api/wishlist",require("./Routes/WishlistRouter"));
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {

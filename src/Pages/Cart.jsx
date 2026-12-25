@@ -43,6 +43,7 @@ function Cart() {
             console.log("Quantity update error:", error);
         }
     };
+    
 
     const [cartItems, setCartItems] = useState([]);
     const [loading, setLoading] = useState(true);

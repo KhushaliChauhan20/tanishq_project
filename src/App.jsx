@@ -9,6 +9,8 @@ import { Routes, Route } from "react-router-dom"
 import Cart from "./Pages/Cart";
 import Profile from './Pages/Profile'
 import OfferPopup from "./Pages/OfferPopup";
+import Diamonds from "./Pages/Diamonds"
+import Tryit from "./Pages/Tryit"
 function App() {
 
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="/product-details/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/profile" element={<Profile/>}/>
+        <Route path="/diamonds" element={<Diamonds/>}/>
+        <Route path="/tryit" element={<Tryit/>}/>
       </Routes>
       <OfferPopup />
       <Footer />

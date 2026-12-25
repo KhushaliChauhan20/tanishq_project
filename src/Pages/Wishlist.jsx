@@ -1,37 +1,65 @@
 import React, { useEffect, useState } from "react";
-import { Heart, Trash2 } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const API_URL = "http://localhost:5000/api/wishlist";
+
 
 const Wishlist = () => {
     const [wishlist, setWishlist] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    // Load wishlist from localStorage
+    const userId = localStorage.getItem("userId");
+
+    // GET WISHLIST FROM MONGODB
     useEffect(() => {
-        const savedWishlist = JSON.parse(
-            localStorage.getItem("wishlist") || "[]"
-        );
+        const fetchWishlist = async () => {
+            if (!userId) {
+                setLoading(false);
+                return;
+            }
 
-        setWishlist(savedWishlist);
-    }, []);
+            try {
+                const response = await fetch(`${API_URL}/${userId}`);
+                const data = await response.json();
 
-    // Remove product
-    const removeWishlist = (productId) => {
-        const updatedWishlist = wishlist.filter(
-            (product) => product.productId !== productId
-        );
+                if (response.ok) {
+                    setWishlist(data.wishlist.products || []);
+                }
+            } catch (error) {
+                console.log("Wishlist fetch error:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-        setWishlist(updatedWishlist);
+        fetchWishlist();
+    }, [userId]);
 
-        localStorage.setItem(
-            "wishlist",
-            JSON.stringify(updatedWishlist)
-        );
+    // REMOVE PRODUCT FROM MONGODB
+    const removeWishlist = async (productId) => {
+        try {
+            const response = await fetch(
+                `${API_URL}/${userId}/${productId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setWishlist(data.wishlist.products || []);
+            } else {
+                alert(data.message);
+            }
+        } catch (error) {
+            console.log("Remove wishlist error:", error);
+        }
     };
 
-
+    // MOVE PRODUCT TO CART
     const moveToCart = async (product) => {
-        const userId = localStorage.getItem("userId");
-
         if (!userId) {
             alert("Please login first!");
             return;
@@ -60,21 +88,21 @@ const Wishlist = () => {
             const data = await response.json();
 
             if (response.ok) {
-                removeWishlist(product.productId);
-
-                window.dispatchEvent(new Event("cartUpdated"));
-
-                alert("Product added to cart successfully!");
+                await removeWishlist(product.productId);
+                alert("Product added to cart!");
             } else {
-                alert(data.message || "Unable to add product to cart.");
+                alert(data.message || "Unable to add product to cart");
             }
 
         } catch (error) {
-            console.log("Add to cart error:", error);
-            alert("Unable to connect to server.");
+            console.log("Cart error:", error);
+            alert("Unable to connect to server");
         }
     };
 
+    if (loading) {
+        return <div className="p-10 text-center">Loading wishlist...</div>;
+    }
 
     return (
         <div className="px-5 md:px-12 lg:px-[6.5%] py-10 text-[#300708]">
@@ -137,12 +165,14 @@ const Wishlist = () => {
                             <p className="text-lg mt-2">
                                 ₹ {Number(product.price).toLocaleString("en-IN")}
                             </p>
+
                             <button
                                 onClick={() => moveToCart(product)}
                                 className="bg-red-900 text-white rounded-full px-5 py-2"
                             >
                                 Add to cart
                             </button>
+
                         </div>
 
                     ))}

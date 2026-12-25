@@ -9,6 +9,7 @@ import {
     X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import Tryit from "./Tryit";
 
 
 // Automatically import all earring images from your assets folder
@@ -81,6 +82,9 @@ const filterOptions = [
 ];
 
 const Earrings = () => {
+    const userId = localStorage.getItem("userId");
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [showTryOn, setShowTryOn] = useState(false);
     const [selectedFilters, setSelectedFilters] = useState([]);
     const [showFilters, setShowFilters] = useState(false);
     const [showAllFilters, setShowAllFilters] = useState(true);
@@ -88,12 +92,26 @@ const Earrings = () => {
     const [wishlist, setWishlist] = useState([]);
 
     useEffect(() => {
-        const savedWishlist = JSON.parse(
-            localStorage.getItem("wishlist")
-        ) || [];
+        const fetchWishlist = async () => {
+            if (!userId) return;
 
-        setWishlist(savedWishlist);
-    }, []);
+            try {
+                const response = await fetch(
+                    `http://localhost:5000/api/wishlist/${userId}`
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setWishlist(data.wishlist.products || []);
+                }
+            } catch (error) {
+                console.log("Wishlist fetch error:", error);
+            }
+        };
+
+        fetchWishlist();
+    }, [userId]);
 
     const toggleFilter = (filter) => {
         setSelectedFilters((prev) =>
@@ -103,41 +121,54 @@ const Earrings = () => {
         );
     };
 
-    const toggleWishlist = (product) => {
+    const toggleWishlist = async (product) => {
+        if (!userId) {
+            alert("Please login first!");
+            return;
+        }
+
         const productId = `earrings-${product.id}`;
 
         const isWishlisted = wishlist.some(
             (item) => item.productId === productId
         );
 
-        let updatedWishlist;
-
-        if (isWishlisted) {
-            // Remove product
-            updatedWishlist = wishlist.filter(
-                (item) => item.productId !== productId
-            );
-        } else {
-            // Add product
-            updatedWishlist = [
-                ...wishlist,
+        try {
+            const response = await fetch(
+                isWishlisted
+                    ? `http://localhost:5000/api/wishlist/${userId}/${productId}`
+                    : `http://localhost:5000/api/wishlist/${userId}`,
                 {
-                    productId,
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.img1,
-                    category: "Earrings"
+                    method: isWishlisted ? "DELETE" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    ...(!isWishlisted && {
+                        body: JSON.stringify({
+                            product: {
+                                productId: productId,
+                                name: product.name,
+                                price: product.price,
+                                image: product.img1,
+                                category: "Earrings"
+                            }
+                        })
+                    })
                 }
-            ];
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setWishlist(data.wishlist.products || []);
+            } else {
+                alert(data.message || "Wishlist update failed");
+            }
+
+        } catch (error) {
+            console.log("Wishlist error:", error);
+            alert("Unable to connect to server");
         }
-
-        setWishlist(updatedWishlist);
-
-        localStorage.setItem(
-            "wishlist",
-            JSON.stringify(updatedWishlist)
-        );
     };
     const sortedProducts = [...products].sort((a, b) => {
         if (sortBy === "Price: Low to High") {
@@ -322,9 +353,23 @@ const Earrings = () => {
                                                         <span className='mt-3 text-sm'>Similar</span>
 
                                                     </div>
-                                                    <div className='w-[50%] h-full border border-gray-200 bg-white float-end flex gap-2' >
+                                                    <div
+                                                        className='w-[50%] h-full border border-gray-200 bg-white float-end flex gap-2 items-center'
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            e.stopPropagation();
+                                                            setSelectedProduct(product);
+                                                            setShowTryOn(true);
+                                                        }}  >
                                                         <img src={tryit} alt="" className='w-5 ms-2' />
-                                                        <span className='mt-3 text-sm'>Try it</span>
+
+                                                        <button
+                                                            type="button"
+
+                                                            className="text-sm"
+                                                        >
+                                                            Try it
+                                                        </button>
                                                     </div>
                                                 </div>
 
@@ -368,7 +413,7 @@ const Earrings = () => {
                                 </div>
 
                                 {/* PRODUCT DETAILS */}
-                                <div className="pt-3">
+                                < div className="pt-3" >
                                     <Link
                                         to={`/product-details/${product.id}`}
                                         state={{ product }}
@@ -393,9 +438,18 @@ const Earrings = () => {
                             </div>
                         ))}
 
-                    </div>
-                </section>
-            </div>
+                    </div >
+                </section >
+            </div >
+            {showTryOn && selectedProduct && (
+                <Tryit
+                    onClose={() => setShowTryOn(false)}
+                    product={{
+                        name: selectedProduct.name,
+                        image: selectedProduct.img1,
+                    }}
+                />
+            )}
         </>
     )
 }
