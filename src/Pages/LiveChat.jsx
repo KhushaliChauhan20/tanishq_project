@@ -31,14 +31,14 @@ const LiveChat = () => {
       )}
 
       {chatbox && (
-        <div className='h-140 w-85 bg-white fixed right-4 top-5 absolute z-100 rounded-3xl p-2 shadow-[0_0_15px_rgba(0,0,0,0.25)]'>
+        <div className='lg:h-140 lg:w-85 h-100 w-80 bg-white fixed lg:right-4 lg:top-5 top-30 right-0 absolute z-100 rounded-3xl p-2 shadow-[0_0_15px_rgba(0,0,0,0.25)]'>
           <div className='flex justify-between '>
             <div className='h-6 w-6 rounded-full bg-gray-200 flex justify-center items-center'>
               <Ellipsis size={30} fill='black' strokeWidth={1} /></div>
 
             <div className='h-6 w-6 rounded-full bg-gray-200 flex justify-center items-center' onClick={() => { setchatbox(false) }}>
               <Minus size={15} /></div>
-          </div>
+            </div>
           <div className="flex items-center justify-center w-full bg-white/5 backdrop-blur-sm relative ">
             <div className='flex w-45 h-15 bg-white overflow-visible rounded-3xl justify-center items-center gap-8 shadow-[0_0_15px_rgba(0,0,0,0.25)]'>
               <div className='relative flex'>
@@ -53,26 +53,26 @@ const LiveChat = () => {
             </div>
 
           </div>
-          <div className='absolute flex gap-3 mt-3 ms-3 h-112 w-75 overflow-y-auto top-19 justify-center items-center py-28 '>
-            <div className='flex'>
+          <div className='absolute flex gap-3 lg:mt-3 mt-4 lg:ms-3 lg:h-112 lg:w-75 h-100 w-70 overflow-y-auto top-19 justify-center items-center py-28 '>
+            <div className='flex '>
               <div className='h-5 w-5 bg-red-900 text-white rounded-full flex items-center justify-center'><UserRound fill='white' size={10} /></div>
-              <div className='border border-gray-300 rounded-2xl h-fit w-60 p-5'>
-                <div className='text-[15px] w-48'>Welcome to Tanishq! Please fill in the form below before starting the chat.</div>
-                <div className='flex flex-col gap-5 mt-5'>
+              <div className='border border-gray-300 rounded-2xl h-fit w-60 lg:p-5 p-2 '>
+                <div className='text-xs lg:text-[15px] w-48'>Welcome to Tanishq! Please fill in the form below before starting the chat.</div>
+                <div className='flex flex-col lg:gap-5 gap-2 mt-5'>
                   <div className='flex flex-col gap-1 '>
                     <label htmlFor="" className='text-gray-800'>Name:</label>
-                    <input type="text" className='bg-gray-200 border border-gray-500 h-10 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
+                    <input type="text" className='bg-gray-200 border border-gray-500 lg:h-10 h-8 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
                   </div>
                   <div className='flex flex-col gap-1'>
                     <label htmlFor="" className='text-gray-800'>Mobile:</label>
-                    <input type="text" className='bg-gray-200 border border-gray-500 h-10 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
+                    <input type="text" className='bg-gray-200 border border-gray-500 lg:h-10 h-8 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
                   </div>
                   <div className='flex flex-col gap-1'>
                     <label htmlFor="" className='text-gray-800'>E-mail:</label>
-                    <input type="text" className='bg-gray-200 border border-gray-500 h-10 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
+                    <input type="text" className='bg-gray-200 border border-gray-500 lg:h-10 h-8 rounded-lg focus:bg-white focus:border-red-900 focus:outline-none p-2' required />
                   </div>
-                  <div className='flex flex-col'>
-                    <button className='w-full bg-red-900 h-10 rounded-xl text-white font-semibold'>Start the Chat</button>
+                  <div className='flex flex-col mt-4  lg:mt-0'>
+                    <button className='w-full bg-red-900 lg:h-10 h-8 rounded-xl text-white font-semibold'>Start the Chat</button>
                   </div>
 
                 </div>
@@ -80,7 +80,7 @@ const LiveChat = () => {
               </div>
             </div>
           </div>
-          <div className='absolute text-xs h-8 text-gray-600 flex justify-center items-end bottom-2 w-full'>
+          <div className='absolute text-xs z-2 bg-white lg:h-8 h-fit text-gray-600 flex justify-center items-end lg:bottom-2 bottom-0 w-full'>
             Powerd by Text
           </div>
         </div>

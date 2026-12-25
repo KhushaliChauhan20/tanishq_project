@@ -128,8 +128,8 @@ const ProductDetail = () => {
                             <div className="h-fit w-fit rounded-full border border-gray-300 p-2"><Heart
                                 size={16}
                                 fill={wishlist ? "#b1162b" : "white"}
-                                stroke="#b1162b"
-                            /></div>
+                                stroke="#b1162b"/>
+                            </div>
                         </button>
 
                         <button>

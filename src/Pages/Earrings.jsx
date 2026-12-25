@@ -393,7 +393,7 @@ const Earrings = () => {
                                     <button
                                         type="button"
                                         onClick={() => toggleWishlist(product)}
-                                        className="absolute top-4 right-4 z-40 hover:scale-110 transition-transform duration-300"
+                                        className="absolute top-4 right-4 z-20 hover:scale-110 transition-transform duration-300"
                                     >
                                         <Heart
                                             size={23}
@@ -407,6 +407,7 @@ const Earrings = () => {
                                                     (item) => item.productId === `earrings-${product.id}`
                                                 ) ? "red" : "white"
                                             }
+                                            bord
                                             strokeWidth={1.5}
                                         />
                                     </button>

@@ -1,13 +1,13 @@
 import diamondlogo from '../assets/natural-diamond-logo.png'
-import { ArrowDown, ArrowUp ,ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowRight } from 'lucide-react'
 import rare from '../assets/natural diamond/Rare.webp'
 import unique from '../assets/natural diamond/UNIQUE.webp'
 import timeless from '../assets/natural diamond/TIMELESS.webp'
 import valueable from '../assets/natural diamond/VALUABLE.webp'
 import { useState } from 'react'
-
+import journeyentry from '../assets/natural diamond/journey-entry.webp'
 const Diamonds = () => {
-  
+
   const truth = [
     {
       title: "rare",
@@ -30,7 +30,7 @@ const Diamonds = () => {
       content: "Like stars, diamonds seem endless. Yet their finiteness is what gives them value — a truth Tanishq has revered and carried forward for generations. A treasure today. A legacy tomorrow.",
       img: valueable
     }]
-    const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const activeTruth = truth[activeIndex];
   return (
     <>
@@ -109,10 +109,10 @@ const Diamonds = () => {
 
 
           {/* RIGHT CONTENT */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 relative ">
 
             {/* TITLE */}
-            <div className="border-b border-gray-400 pb-1">
+            <div className="border-b border-gray-400 pb-1 w-145">
 
               <h1 className="text-5xl font-['Fraunces'] uppercase">
                 {activeTruth.title}
@@ -145,11 +145,11 @@ const Diamonds = () => {
 
 
               {/* IMAGE */}
-              <div className="w-100 -top-30">
+              <div className="absolute w-100 h-80 right-0 top-5 rounded-2xl">
                 <img
                   src={activeTruth.img}
                   alt={activeTruth.title}
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full h-full aspect-[4/3] object-cover rounded-3xl"
                 />
               </div>
 
@@ -157,6 +157,42 @@ const Diamonds = () => {
 
           </div>
 
+        </div>
+      </section>
+
+      <section>
+        <div className='mx-24 flex justify-center items-center relative overflow-hidden rounded-2xl '>
+          <img src={journeyentry} alt="" className=' rounded-2xl w-full h-120 object-cover scale-x-[-1]' />
+          <div className='absolute bg-gradient-to-r from-black/80 to-transparent h-full w-full'></div>
+
+          <div className='absolute bottom-0 left-0 '>
+            <div className='h-fit w-80 text-white text-6xl leading-[66px] flex justify-end items-end mx-10'>
+              From Deep
+              Within the Earth to You</div>
+            <div className='text-white mx-10 w-88'>
+              A journey shaped by time, pressure, and chance —
+              tracing how a natural diamond travels billions of years before it's worn.
+            </div>
+            <div>
+              <button className='border border-blue-900 text-white flex justify-center items-center px-20 rounded-full bg-gradient-to-t from-black to-blue-900 py-3 text-xs mx-10 my-6 tracking-wider text-medium'>SEE THE JOURNEY <ArrowRight color='white' size={15} className='ms-3' /></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className='flex justify-center items-center mt-20'>
+        <div>
+          <div className='flex w-290 justify-between items-center'>
+            <div><div className='text-4xl w-90 leading-[40px]'>The Four Cs That Make A Diamond <span className='font-semibold'>Tanishq </span></div></div>
+            <button className='border-2 border-blue-900 text-white flex justify-center items-center px-10 rounded-full ms-120 bg-gradient-to-t from-black to-blue-900 py-3 text-sm my-6 tracking-wider text-medium'>The 4Cs Behind Our Promise<ArrowRight color='white' size={15} className='ms-3' /></button>
+
+          </div>
+          <div className='flex '>
+            <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
+            <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
+            <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
+            <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
+          </div>
         </div>
       </section>
     </>

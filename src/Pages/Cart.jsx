@@ -34,7 +34,18 @@ function Cart() {
             const data = await response.json();
 
             if (response.ok) {
+
+                // Update quantity in React state
+                setCartItems((prevCart) =>
+                    prevCart.map((item) =>
+                        item.productId === productId
+                            ? { ...item, quantity: newQuantity }
+                            : item
+                    )
+                );
+
                 window.dispatchEvent(new Event("cartUpdated"));
+
             } else {
                 console.log(data.message);
             }
@@ -43,7 +54,6 @@ function Cart() {
             console.log("Quantity update error:", error);
         }
     };
-    
 
     const [cartItems, setCartItems] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -283,7 +293,6 @@ function Cart() {
 
                     {/* Login Rewards */}
                     <div className="rounded-lg lg:w-90 lg:h-fit w-75 lg:h-30 bg-[#fff7e9] text-center shadow-xl overflow-hidden">
-
                         <div className="font-semibold text-[#64151a] relative">
                             <img src={banner} alt="" className="lg:w-full lg:h-fit w-80 h-full object-cover" />
 
