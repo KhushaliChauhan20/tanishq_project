@@ -45,7 +45,7 @@ const Diamonds = () => {
             <div className='font-["Fraunces"] '>
               <div className='text-white text-[20px]'>Some diamonds are found — a Tanishq diamond is chosen.</div>
 
-              <button className='text-white text-[15px] mt-1'><span className='underline font-semibold'>EXPLORE</span> COLLECTION</button>
+              <button className='text-white text-[15px] mt-1 flex gap-2'><span className='underline font-semibold'>EXPLORE</span> COLLECTION <ArrowRight size={20}/></button>
             </div>
           </div>
 
