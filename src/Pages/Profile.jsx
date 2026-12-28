@@ -44,8 +44,6 @@ const Profile = () => {
         { id: "orders", label: "My Orders", icon: Package },
         { id: "wishlist", label: "My Wishlist", icon: Heart },
         { id: "cart", label: "My Cart", icon: ShoppingBag },
-        // { id: "address", label: "Saved Addresses", icon: MapPin },
-        // { id: "settings", label: "Account Settings", icon: Settings },
     ];
 
     const updateUsername = async () => {

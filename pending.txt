@@ -1,0 +1,6 @@
+jsx vs tsx
+camera - done
+checkout
+counter - done
+all product to cart 
+mongodb vs PostgradeSQL

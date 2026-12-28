@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import similar from '../assets/similar-icon.svg'
 import tryit from '../assets/tryit-icon.svg'
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import {
     Heart,
     Plus,
@@ -396,6 +399,7 @@ const Earrings = () => {
                                         className="absolute top-4 right-4 z-20 hover:scale-110 transition-transform duration-300"
                                     >
                                         <Heart
+
                                             size={23}
                                             fill={
                                                 wishlist.some(
@@ -405,7 +409,7 @@ const Earrings = () => {
                                             stroke={
                                                 wishlist.some(
                                                     (item) => item.productId === `earrings-${product.id}`
-                                                ) ? "red" : "white"
+                                                ) ?  "red" : "#C4C4C4"
                                             }
                                             bord
                                             strokeWidth={1.5}

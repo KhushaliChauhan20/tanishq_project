@@ -11,6 +11,11 @@ import Profile from './Pages/Profile'
 import OfferPopup from "./Pages/OfferPopup";
 import Diamonds from "./Pages/Diamonds"
 import Tryit from "./Pages/Tryit"
+import Checkout from "./Pages/Checkout"
+import MyOrders from "./Pages/MyOrders"
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 function App() {
 
   return (
@@ -23,10 +28,17 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/product-details/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/profile" element={<Profile/>}/>
-        <Route path="/diamonds" element={<Diamonds/>}/>
-        <Route path="/tryit" element={<Tryit/>}/>
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/diamonds" element={<Diamonds />} />
+        <Route path="/tryit" element={<Tryit />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/orders" element={<MyOrders />} />
       </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        theme="light"
+      />
       <OfferPopup />
       <Footer />
       <LiveChat />

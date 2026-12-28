@@ -185,13 +185,15 @@ const Diamonds = () => {
           <div className='flex w-290 justify-between items-center'>
             <div><div className='text-4xl w-90 leading-[40px]'>The Four Cs That Make A Diamond <span className='font-semibold'>Tanishq </span></div></div>
             <button className='border-2 border-blue-900 text-white flex justify-center items-center px-10 rounded-full ms-120 bg-gradient-to-t from-black to-blue-900 py-3 text-sm my-6 tracking-wider text-medium'>The 4Cs Behind Our Promise<ArrowRight color='white' size={15} className='ms-3' /></button>
-
           </div>
+
           <div className='flex '>
             <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
             <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
             <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
             <div className='h-90 w-50'><video src="https://staticimg.tanishq.co.in/microsite/natural-diamond/assets/videos/products/carat.mp4" className='w-full h-full object-cover'></video></div>
+          </div>
+          <div>
           </div>
         </div>
       </section>

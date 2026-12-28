@@ -7,11 +7,12 @@ import delivery from '../assets/products/cart-delivery.svg'
 import payment from '../assets/products/cart-payment.svg'
 import encircle from '../assets/products/encircle-points.svg'
 import neu from '../assets/products/neucoins.webp'
+import { Navigate, useNavigate } from "react-router-dom";
 
 const API_URL = "http://localhost:5000/api/cart";
 
 function Cart() {
-
+    const navigate=useNavigate();
     const handleQuantityChange = async (productId, newQuantity) => {
         const userId = localStorage.getItem("userId");
 
@@ -128,7 +129,6 @@ function Cart() {
     if (loading) {
         return <div className="p-10 text-center">Loading cart...</div>;
     }
-
 
     return (
         <div className="min-h-screen bg-white pb-28 pt-24 mt-20 lg:mt-0 mx-auto">
@@ -401,7 +401,8 @@ function Cart() {
 
                     </div>
 
-                    <button className="rounded-full bg-[#800d19] lg:px-10 px-5 py-3 text-[15px] lg:text-sm lg:font-semibold text-white hover:bg-[#64151a] font-['IBM_Plex_Sans']">
+                    <button className="rounded-full bg-[#800d19] lg:px-10 px-5 py-3 text-[15px] lg:text-sm lg:font-semibold text-white hover:bg-[#64151a] font-['IBM_Plex_Sans']"
+                        onClick={() => navigate("/checkout")}>
                         Proceed to Checkout
                     </button>
 
