@@ -10,7 +10,7 @@ const LiveChat = () => {
     <>
       {cross && (
         <div className=' '>
-          <div className='z-20 overflow-hidden fixed right-5 lg:bottom-32 bottom-36 rounded-full px-2 py-1 w-41 flex bg-gray-200 text-gray-800 text-sm justify-between items-center px-3 tracking-wide'>
+          <div className='z-20 overflow-hidden fixed right-5 lg:bottom-32 bottom-36 rounded-full px-2 py-1 w-fit flex bg-gray-200 text-gray-800 text-sm justify-between items-center px-3 tracking-wide'>
             How can I help you? <X color='black' strokeWidth={3} size={14} className='' onClick={() => {
               setlivechat(true);
               setcross(false);
