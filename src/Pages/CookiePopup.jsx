@@ -42,7 +42,6 @@ const CookiePopup = () => {
 
     return (
         <>
-
             <div className="fixed bottom-0 left-0 w-full bg-white shadow-2xl px-5 py-5 z-[300]">
 
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-5 lg:gap-8 justify-between items-start lg:items-center">
@@ -67,21 +66,21 @@ const CookiePopup = () => {
 
                         <button
                             onClick={handleAccept}
-                            className="border border-[#800d19] text-[#800d19] text-xs md:text-sm px-4 py-2 rounded-full hover:bg-[#f8eeee] transition"
+                            className="border border-[#800d19] text-white text-xs md:text-sm px-4 py-2 rounded-full bg-[#800d19] transition"
                         >
                             Adjust My Preferences
                         </button>
 
                         <button
                             onClick={handleReject}
-                            className="border border-[#800d19] text-[#800d19] text-xs md:text-sm px-5 py-2 rounded-full hover:bg-[#f8eeee] transition"
+                            className="border border-[#800d19] text-white text-xs md:text-sm px-5 py-2 rounded-full bg-[#800d19] transition"
                         >
                             Reject All
                         </button>
 
                         <button
                             onClick={handleAccept}
-                            className="bg-[#800d19] text-white text-xs md:text-sm px-5 py-2 rounded-full hover:bg-[#300708] transition"
+                            className="bg-[#800d19] text-white text-xs md:text-sm px-5 py-2 rounded-full  transition"
                         >
                             Accept All
                         </button>
