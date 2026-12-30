@@ -31,7 +31,7 @@ const LiveChat = () => {
       )}
 
       {chatbox && (
-        <div className='lg:h-140 lg:w-85 h-100 w-80 bg-white fixed lg:right-4 lg:top-5 top-30 right-0 absolute z-100 rounded-3xl p-2 shadow-[0_0_15px_rgba(0,0,0,0.25)]'>
+        <div className='lg:h-140 lg:w-85 h-100 w-80 bg-white fixed lg:right-4 lg:top-5 top-30 right-0 absolute z-100 rounded-3xl p-2 shadow-[0_0_15px_rgba(0,0,0,0.25)]  overflow-hidden'>
           <div className='flex justify-between '>
             <div className='h-6 w-6 rounded-full bg-gray-200 flex justify-center items-center'>
               <Ellipsis size={30} fill='black' strokeWidth={1} /></div>
