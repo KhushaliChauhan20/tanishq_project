@@ -1,11 +1,21 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import Cookies from "js-cookie";
 import { X } from "lucide-react";
 const CookiePopup = () => {
-    const [show ,setshow]=useState(true)
-    const [showPopup, setShowPopup] = useState(
-        !Cookies.get("cookieConsent")
-    );
+    const [showPopup, setShowPopup] = useState(false);
+
+    useEffect(() => {
+        const consent = Cookies.get("cookieConsent");
+
+        if (consent) return;
+
+        const timer = setTimeout(() => {
+            setShowPopup(true);
+        }, 10000);
+
+        return () => clearTimeout(timer);
+
+    }, []);
 
     const handleAccept = () => {
         Cookies.set("cookieConsent", "accepted", {
@@ -29,12 +39,13 @@ const CookiePopup = () => {
 
     if (!showPopup) return null;
 
+
     return (
         <>
-            {show && (<div className="absolute fixed w-full left-5 bottom-0 md:left-auto bg-white shadow-xl px-5 py-3 z-[300] ">
+            <div className="absolute fixed w-full left-5 bottom-0 md:left-auto bg-white shadow-xl px-5 py-3 z-[300] ">
                 <div className="flex gap-10 justify-start items-center">
                     <p className="text-xs text-gray-900 mt-2 w-185 font-sans">
-                        Cookies and similar technologies allow us to enhance site navigation, provide personalized content , analyze site usage , and assist in our marketing efforts. Your privacy is important to us, and you can manage your preferences or withdraw consent anytime by clicking "Adjust My preferences". 
+                        Cookies and similar technologies allow us to enhance site navigation, provide personalized content , analyze site usage , and assist in our marketing efforts. Your privacy is important to us, and you can manage your preferences or withdraw consent anytime by clicking "Adjust My preferences".
                         <span className="text-[#800d19] font-semibold"> Read our Privacy Policy and Cookies Policy.</span>
                     </p>
 
@@ -44,7 +55,7 @@ const CookiePopup = () => {
                             onClick={handleAccept}
                             className="bg-[#800d19] w-fit text-sm text-white px-5 py-2 rounded-full" >
                             Adjust My preferences
-                        </button>                        
+                        </button>
 
                         <button
                             onClick={handleReject}
@@ -59,10 +70,9 @@ const CookiePopup = () => {
                         </button>
 
                     </div>
-                    <X size={15} className="absolute right-10" onClick={()=>setshow(false)}/>
+                    <X size={15} className="absolute right-10" onClick={() => setShowPopup(false)} />
                 </div>
             </div>
-            )}
         </>
     )
 }

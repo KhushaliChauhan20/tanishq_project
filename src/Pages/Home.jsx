@@ -988,7 +988,7 @@ const Home = () => {
                         <div className='absolute top-25 left-5 right-5 md:left-1/2 md:right-auto md:-translate-x-1/2 lg:top-22 lg:left-14 lg:translate-x-0 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
                             <img src={exchangeLogo} alt="" className='lg:w-25 w-17 lg:ms-10 md:w-25 ' />
                             <div className='flex justify-center items-center w-full'>
-                                <div className='w-full  text-md lg:text-[27px] lg:w-114 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-[30px] lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
+                                <div className='w-full text-md lg:text-[27px] lg:w-114 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-[30px] lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
                             </div>
                             <div className='lg:mt-8 lg:mt-10'><button className='lg:ms-0 lg:bottom-10 lg:bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 lg:border-1 lg:border-yellow-600 flex justify-center items-center gap-4 text-xs lg:text-2xl lg:text-black text-yellow-600'>Know more <ChevronRight /> </button></div>
                         </div>
@@ -998,7 +998,7 @@ const Home = () => {
 
             {/* Exprence */}
 
-            < section className="lg:border text-center rounded-2xl mx-4 lg:mx-5 py-9 lg:border-gray-300 overflow-hidden mt-15" >
+            <section className="lg:border text-center rounded-2xl mx-4 lg:mx-5 py-9 lg:border-gray-300 overflow-hidden mt-15" >
 
                 <div className='lg:text-[40px] text-xl font-["Fraunces"]'>
                     Tanishq Experience
@@ -1026,7 +1026,7 @@ const Home = () => {
 
                         setExperienceDot(closest);
                     }}
-                    className="flex flex-wrap lg:justify-center mt-5 px-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+                    className="flex flex-wrap justify-center mt-5 px-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
                 >
                     {Experience.map((data, index) => (
                         <div key={index} className="h-[360px] lg:h-[400px] w-[360px] overflow-hidden">

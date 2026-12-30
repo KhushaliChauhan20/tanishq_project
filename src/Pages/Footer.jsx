@@ -211,7 +211,7 @@ const Footer = () => {
 
         {/* Bottom Decorative Shape */}
         <div className="hidden lg:flex justify-center items-center w-full">
-          <div className="flex bg-white">
+          <div className="flex bg-white border border-[#300708]">
             <div className="bg-[#300708] h-10 w-16 rounded-ee-4xl"></div>
             <div className="bg-[#300708] h-10 w-16 rounded-es-4xl"></div>
           </div>
