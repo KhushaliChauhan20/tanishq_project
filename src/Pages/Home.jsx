@@ -981,8 +981,8 @@ const Home = () => {
                     <div className='relative lg:h-150 lg:w-140 h-90 w-full order-1 lg:order-2'>
 
                         <div className='h-full w-full'>
-                            <img src={bg} alt="" className='absolute inset-0 h-full w-full object-fill hidden lg:block md:block' />
-                            <img src={bgsm} alt="" className='absolute h-full w-full object-fill block lg:hidden md:hidden' />
+                            <img src={bg} alt="" className='absolute inset-0 h-full w-full object-fill hidden sm:block lg:block md:hidden' />
+                            <img src={bgsm} alt="" className='absolute h-full w-full object-fill block sm:hidden lg:hidden md:block' />
                         </div>
 
                         <div className='absolute top-25 left-5 right-5 md:left-1/2 md:right-auto md:-translate-x-1/2 lg:top-22 lg:left-14 lg:translate-x-0 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
