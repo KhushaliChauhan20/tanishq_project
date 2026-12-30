@@ -15,12 +15,12 @@ import Checkout from "./Pages/Checkout"
 import MyOrders from "./Pages/MyOrders"
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import CookiePopup from "./Pages/CookiePopup"
 
 function App() {
 
   return (
     <>
-
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -42,6 +42,7 @@ function App() {
       <OfferPopup />
       <Footer />
       <LiveChat />
+      <CookiePopup />
     </>
   )
 }

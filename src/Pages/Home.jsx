@@ -122,14 +122,14 @@ const Home = () => {
     ]
 
     const categories = [
-        { img: img1, text: "Earrings" ,link: "/earrings"},
+        { img: img1, text: "Earrings", link: "/earrings" },
         { img: img2, text: "Finger Rings", link: "/rings", },
         { img: img3, text: "Pendants", link: "/pendants", },
-        { img: img4, text: "Mangalsutra" , link: "/mangalsutra",},
-        { img: img5, text: "Bracelets" , link: "/bracelates",},
-        { img: img6, text: "Bangles" , link: "/bangles",},
+        { img: img4, text: "Mangalsutra", link: "/mangalsutra", },
+        { img: img5, text: "Bracelets", link: "/bracelates", },
+        { img: img6, text: "Bangles", link: "/bangles", },
         { img: img7, text: "Chains", link: "/chains", },
-        { img: img8, text: "View All" , link: "/view all",},]
+        { img: img8, text: "View All", link: "/view all", },]
 
     // Desktop and Mobile Images
     const images = [
@@ -260,117 +260,80 @@ const Home = () => {
 
 
     return (
-        <>        <section className="w-full overflow-hidden py-5">
+        <>
 
-            {/* Main Carousel */}
+            <section className="w-full overflow-hidden py-5">
 
-            <Swiper
+                <Swiper
+                    modules={[Autoplay]}
+                    onSwiper={setSwiperRef}
+                    onSlideChange={(swiper) => {
+                        setActive(swiper.realIndex);
+                    }}
+                    slidesPerView="auto"
+                    centeredSlides={true}
+                    spaceBetween={30}
+                    loop={true}
+                    autoplay={{
+                        delay: 3000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    }}
+                    className="w-full"
+                >
 
-                modules={[Autoplay]}
+                    {images.map((image, index) => (
+                        <SwiperSlide
+                            key={index}
+                            className="!w-[88%] lg:!w-[83%] !h-[200px] sm:!h-[380px] md:!h-[450px] lg:!h-[430px] mt-30 lg:mt-0"
+                        >
 
-                onSwiper={setSwiperRef}
+                            <picture className="block w-full h-full">
 
-                onSlideChange={(swiper) => {
-                    setActive(swiper.realIndex)
-                }}
+                                <source
+                                    media="(max-width: 425px)"
+                                    srcSet={image.mobile}
+                                />
 
-                slidesPerView="auto"
+                                <img
+                                    src={image.desktop}
+                                    alt={`Banner ${index + 1}`}
+                                    className="w-full h-full object-cover rounded-xl"
+                                />
 
-                centeredSlides={true}
+                            </picture>
 
-                spaceBetween={30}
+                        </SwiperSlide>
+                    ))}
 
-                loop={true}
+                </Swiper>
 
-                autoplay={{
-                    delay: 3000,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true
-                }}
+                {/* Diamond Pagination */}
+                <div className="flex justify-center items-center gap-4 mt-6">
 
-                className="w-full">
-
-                {images.map((image, index) => (
-
-                    <SwiperSlide
-
-                        key={index}
-
-                        className="!w-[88%] lg:!w-[83%] h-[200px] sm:h-[280px] md:h-[350px] lg:h-[430px] mt-30 lg:mt-0"
-
-                    >
-
-                        <picture>
-
-                            {/* Mobile Image */}
-
-                            <source
-
-                                media="(max-width: 425px)"
-
-                                srcSet={image.mobile}
-
-                            />
-
-                            {/* Desktop Image */}
-
-                            <img
-
-                                src={image.desktop}
-
-                                alt={`Banner ${index + 1}`}
-
-                                className="w-full h-full object-cover rounded-lg"
-
-                            />
-
-                        </picture>
-
-                    </SwiperSlide>
-
-                ))}
-
-            </Swiper>
-
-
-            {/* Diamond Pagination */}
-
-            <div className="flex justify-center items-center gap-4 mt-6">
-
-                {images.map((image, index) => (
-
-                    <button key={index} onClick={() => swiperRef?.slideToLoop(index)}
-                        aria-label={`Go to banner ${index + 1}`}
-                        className={`
-                            w-2 h-2
-                            rotate-45
-                            transition-all
-                            duration-300
-
-                            ${active === index
-
+                    {images.map((image, index) => (
+                        <button
+                            key={index}
+                            onClick={() => swiperRef?.slideToLoop(index)}
+                            aria-label={`Go to banner ${index + 1}`}
+                            className={`w-2 h-2 rotate-45 transition-all duration-300 ${active === index
                                 ? 'bg-[#68151c]'
-
                                 : 'bg-gray-300'
+                                }`}
+                        />
+                    ))}
 
-                            }
-                        `}
+                </div>
 
-                    />
-
-                ))}
-
-            </div>
-
-        </section>
+            </section>
 
             <section className='mt-8'>
                 <div className='text-[#300708] text-2xl lg:text-[40px] flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
                 <div className=' font-medium text-gray-600 lg:text-[24px] flex justify-center items-center font-["Fraunces"]'>Explore our newly launched collection</div>
-                <div className='grid grid-cols-1 lg:grid-cols-2 mx-5 lg:mx-22 my-8 gap-2'>
+                <div className='grid grid-cols-1 md:grid-cols-2 mx-5 md:mx-22 my-8 gap-2'>
                     <div className='flex justify-end items-end md:justify-center '>
                         <img src={under50} alt="" className='lg:h-full object-cover rounded-xl' /></div>
-                    <div className='flex flex-col gap-2'>
+                    <div className='flex flex-col gap-2 items-center md:justify-center '>
                         <div><img src={stunning} alt="" className='rounded-xl' /></div>
                         <div><img src={goldcoins} alt="" className='rounded-xl' /></div>
                     </div>
@@ -495,7 +458,6 @@ const Home = () => {
                 <div className="w-full mt-10 overflow-x-auto overflow-y-hidden px-4  scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:px-22 ">
 
                     {/* Grid */}
-
                     <div className="grid grid-cols-4 w-max gap-4 lg:w-full lg:gap-3">
 
                         {categories.map(function (data, index) {
@@ -572,11 +534,11 @@ const Home = () => {
                 <div className=' lg:text-[40px] text-xl flex justify-center items-center font-["Fraunces"] leading-tight text-[#300708]'>Tanishq World</div>
                 <div className=' font-medium text-gray-700 lg:text-[25px] text-center flex justify-center items-center font-["Fraunces"]'>A companion for every occasion</div>
                 <div className='h-fit flex  flex-wrap gap-3 justify-center items-center mt-10 m-5'>
-                    <div className='flex gap-1 lg:gap-2'>
-                        <div className=' flex flex-col gap-1 lg:gap-2'>
+                    <div className="grid grid-cols-2 gap-2 w-full max-w-6xl">
+                        <div className=' flex flex-col gap-1 lg:gap-2 '>
 
                             <div className="relative overflow-hidden rounded-xl">
-                                <img src={wedding} alt="" className=" h-50 w-auto lg:h-full md:h-60 lg:w-full object-cover" />
+                                <img src={wedding} alt="" className=" h-50 w-auto sm:w-full md:w-full lg:h-full md:h-full lg:w-full object-cover" />
                                 <div className="absolute bottom-0 left-0 w-full h-[25%] bg-gradient-to-t from-[#8b2028]/95 via-[#8b2028]/50 to-transparent">
                                 </div>
                                 <h2 className="absolute bottom-7 left-0 w-full text-center text-white lg:text-3xl font-semibold font-['Fraunces']">
@@ -585,7 +547,7 @@ const Home = () => {
                             </div>
 
                             <div className="relative overflow-hidden rounded-xl">
-                                <img src={gold} alt="" className=" h-45 w-auto lg:h-full md:h-50 md:w-90 lg:w-full object-cover" />
+                                <img src={gold} className="h-45 w-full sm:w-full lg:h-full md:h-full md:w-full lg:w-full object-cover" />
                                 <div className="absolute bottom-0 left-0 w-full h-[25%] bg-gradient-to-t from-[#8b2028]/95 via-[#8b2028]/50 to-transparent">
                                 </div>
                                 <h2 className="absolute bottom-7 left-0 w-full text-center text-white lg:text-3xl font-semibold font-['Fraunces']">
@@ -597,7 +559,7 @@ const Home = () => {
                         </div>
                         <div className='flex flex-col gap-1 lg:gap-2'>
                             <div className="relative overflow-hidden rounded-xl">
-                                <img src={diamond} alt="" className=" h-45 w-auto lg:h-full md:h-50 md:w-90 lg:w-full object-cover" />
+                                <img src={diamond} alt="" className="h-45 w-full sm:w-full lg:h-full md:h-full md:w-full lg:w-full object-cover" />
                                 <div className="absolute bottom-0 left-0 w-full h-[25%] bg-gradient-to-t from-[#8b2028]/95 via-[#8b2028]/50 to-transparent">
                                 </div>
                                 <h2 className="absolute bottom-7 left-0 w-full text-center text-white lg:text-3xl font-semibold font-['Fraunces']">
@@ -606,7 +568,7 @@ const Home = () => {
                             </div>
 
                             <div className="relative overflow-hidden rounded-xl">
-                                <img src={dailywear} alt="" className="h-50  lg:h-full md:h-60 lg:w-full object-cover" />
+                                <img src={dailywear} alt="" className="h-50  sm:w-full md:w-full lg:h-full md:h-full lg:w-full object-cover" />
                                 <div className="absolute bottom-0 left-0 w-full h-[25%] bg-gradient-to-t from-[#8b2028]/95 via-[#8b2028]/50 to-transparent">
                                 </div>
                                 <h2 className="absolute bottom-7 left-0 w-full text-center text-white lg:text-3xl font-semibold font-['Fraunces']">
@@ -668,8 +630,7 @@ const Home = () => {
 
 
                 {/* Cards Section */}
-                <div className="relative -mt-16 md:-mt-40 lg:-mt-30
-    px-4 sm:px-6 md:px-8 lg:px-16 pb-10">
+                <div className="relative -mt-16 md:-mt-40 lg:-mt-30px-4 sm:px-6 md:px-8 lg:px-16 pb-10">
 
                     {/* Horizontal Slider */}
                     <div
@@ -682,142 +643,138 @@ const Home = () => {
                                 Math.min(1, Math.round(slider.scrollLeft / cardWidth))
                             );
                         }}
-                        className="flex flex-nowrap overflow-x-auto
-        snap-x snap-mandatory scroll-smooth gap-5
-        [&::-webkit-scrollbar]:hidden [scrollbar-width:none]
-        lg:grid lg:grid-cols-2 lg:overflow-visible"
+                        className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth gap-5 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:grid lg:grid-cols-2 lg:overflow-visible"
                     >
 
                         {/* Silver Idols */}
-                        <div className="relative shrink-0 snap-start
-            w-full lg:w-full h-[200px] md:h-[320px] lg:h-[340px]
-            border-[10px] md:border-[14px] border-white
-            rounded-2xl overflow-hidden">
+                        <div className="relative shrink-0 snap-start w-full lg:w-full h-[200px] md:h-[320px] lg:h-[340px] border-[10px] md:border-[14px] border-white rounded-2xl overflow-hidden">
 
-                            <img src={silver} alt="Silver Idols"
-                                className="w-full h-full object-cover" />
+                            <div className="relative w-full h-full overflow-hidden">
+                                <img
+                                    src={silver}
+                                    alt="Silver Idols"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
 
-                            <span className="absolute bottom-4 left-4
-                text-white text-lg md:text-2xl font-semibold">
+                            <span className="absolute bottom-4 left-4 text-white text-lg md:text-2xl font-semibold z-10">
                                 Silver Idols
                             </span>
 
                         </div>
 
+
+
                         {/* Station Mangalsutra */}
-                        <div className="relative shrink-0 snap-start
-            w-full lg:w-full h-[200px] md:h-[320px] lg:h-[340px]
-            border-[10px] md:border-[14px] border-white
-            rounded-2xl overflow-hidden">
+                        <div className="relative shrink-0 snap-start w-full lg:w-full h-[200px] md:h-[320px] lg:h-[340px] border-[10px] md:border-[14px] border-white rounded-2xl overflow-hidden">
+                            <div className="relative w-full h-full overflow-hidden">
+                                <img src={stationmangalsutra} alt="Station Mangalsutra"
+                                    className="w-full h-full object-cover" />
+                            </div>
 
-                            <img src={stationmangalsutra} alt="Station Mangalsutra"
-                                className="w-full h-full object-cover" />
-
-                            <span className="absolute bottom-4 left-4
-                text-white text-lg md:text-2xl font-semibold">
+                            <span className="absolute bottom-4 left-4 text-white text-lg md:text-2xl font-semibold z-10">
                                 Station Mangalsutra
                             </span>
-
                         </div>
-
                     </div>
 
-                    {/* Diamond Navigation */}
-                    <div className="flex justify-center items-center gap-4 mt-6 lg:hidden">
-
-                        <button
-                            onClick={() => {
-                                sliderRef.current?.scrollTo({
-                                    left: 0,
-                                    behavior: "smooth"
-                                });
-                                setActiveDot(0);
-                            }}
-                            className={`w-2 h-2 rotate-45 ${activeDot === 0 ? "bg-red-900" : "bg-gray-300"
-                                }`}
-                        />
-
-                        <button
-                            onClick={() => {
-                                sliderRef.current?.scrollTo({
-                                    left: sliderRef.current.children[1].offsetLeft -
-                                        sliderRef.current.offsetLeft,
-                                    behavior: "smooth"
-                                });
-                                setActiveDot(1);
-                            }}
-                            className={`w-2 h-2 rotate-45 ${activeDot === 1 ? "bg-red-900" : "bg-gray-300"
-                                }`}
-                        />
-
-                    </div>
 
                 </div>
 
+                {/* Diamond Navigation */}
+                <div className="flex justify-center items-center gap-4 lg:hidden">
 
-            </section>
+                    <button
+                        onClick={() => {
+                            sliderRef.current?.scrollTo({
+                                left: 0,
+                                behavior: "smooth"
+                            });
+                            setActiveDot(0);
+                        }}
+                        className={`w-2 h-2 rotate-45 ${activeDot === 0 ? "bg-red-900" : "bg-gray-300"
+                            }`}
+                    />
+
+                    <button
+                        onClick={() => {
+                            sliderRef.current?.scrollTo({
+                                left: sliderRef.current.children[1].offsetLeft -
+                                    sliderRef.current.offsetLeft,
+                                behavior: "smooth"
+                            });
+                            setActiveDot(1);
+                        }}
+                        className={`w-2 h-2 rotate-45 ${activeDot === 1 ? "bg-red-900" : "bg-gray-300"
+                            }`}
+                    />
+
+                </div>
+
+            </section >
 
 
             {/* Videos */}
-            <section className='mt-10'>
+            < section className='mt-10' >
                 <div className=' lg:text-[40px] text-xl flex justify-center text-[#300708] items-center font-["Fraunces"] leading-tight'>Styling 101 With Diamonds</div>
                 <div className=' font-medium text-gray-700 lg:text-[25px] text-center flex justify-center items-center font-["Fraunces"]'>Trendsetting diamond jewellery suited for every occasion</div>
 
                 <div className="w-full pt-6 sm:pt-10">
 
                     <div className="carousel-container relative mx-auto flex h-[370px] sm:h-[400px] lg:h-[450px] w-full max-w-[1000px] items-center justify-center overflow-hidden">
+                        <div className="relative w-full h-full">
+                            {videos.map((data, index) => {
+                                let offset = (index - current + videos.length) % videos.length;
 
-                        {videos.map((data, index) => {
-                            let offset = (index - current + videos.length) % videos.length;
+                                if (offset > 2) offset -= videos.length;
 
-                            if (offset > 2) offset -= videos.length;
+                                const position = positions[offset + 2];
 
-                            const position = positions[offset + 2];
-
-                            return (
-                                <div
-                                    key={index}
-                                    className={`carousel-card absolute left-1/2 top-1/2 h-[340px] w-[calc(100%-24px)] max-w-[300px] sm:h-[350px] sm:w-[250px] lg:h-[420px] lg:w-[310px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl transition-all duration-700 ease-in-out
+                                return (
+                                    <>
+                                        <div
+                                            key={index}
+                                            className={`carousel-card absolute left-1/2 top-1/2 h-[340px] w-[calc(100%-24px)] max-w-[300px] sm:h-[350px] sm:w-[250px] lg:h-[420px] lg:w-[310px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl transition-all duration-700 ease-in-out
                                     ${offset === 0 ? "active" : ""}`}
-                                    style={{
-                                        transform: `translate(-50%, -50%) translateX(${position.x}px) scale(${position.scale})`,
-                                        zIndex: 10 - Math.abs(offset),
-                                        opacity: offset === 0 ? 1 : 0.7,
-                                    }} >
-                                    <video
-                                        src={data.video}
-                                        className="h-full w-full object-cover cursor-pointer"
-                                        playsInline
-                                        muted
-                                        onClick={(e) => handleVideoClick(e, index)}
-                                        onEnded={() => {
-                                            setPlayingVideo(null);
-                                            playingVideoRef.current = null;
-                                        }}
-                                    />
+                                            style={{
+                                                transform: `translate(-50%, -50%) translateX(${position.x}px) scale(${position.scale})`,
+                                                zIndex: 10 - Math.abs(offset),
+                                                opacity: offset === 0 ? 1 : 0.7,
+                                            }} >
+                                            <video
+                                                src={data.video}
+                                                className="h-full w-full object-cover cursor-pointer"
+                                                playsInline
+                                                muted
+                                                onClick={(e) => handleVideoClick(e, index)}
+                                                onEnded={() => {
+                                                    setPlayingVideo(null);
+                                                    playingVideoRef.current = null;
+                                                }}
+                                            />
 
-                                    {playingVideo !== index && (
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                const video = e.currentTarget.previousElementSibling;
-                                                handleVideoClick({ currentTarget: video }, index);
-                                            }}
-                                            className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/40 backdrop-blur-sm"
-                                        >
-                                            <Play size={28} fill="white" color="white" />
-                                        </button>
-                                    )}
-                                </div>
-                            );
-                        })}
+                                            {playingVideo !== index && (
+                                                <button
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        const video = e.currentTarget.previousElementSibling;
+                                                        handleVideoClick({ currentTarget: video }, index);
+                                                    }}
+                                                    className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/40 backdrop-blur-sm"
+                                                >
+                                                    <Play size={28} fill="white" color="white" />
+                                                </button>
+                                            )}
+                                        </div>
+                                    </>
+                                );
+                            })}
+                        </div>
 
                         {/* Left Arrow */}
                         <button
                             onClick={prevSlide}
-                            className="absolute left-2 sm:left-3 z-20
-        flex h-9 w-9 sm:h-11 sm:w-11 items-center
-        justify-center rounded-full bg-black text-xl text-white"
+                            className="absolute left-2 sm:left-3 z-20 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black text-xl text-white"
                         >
                             ‹
                         </button>
@@ -911,7 +868,8 @@ const Home = () => {
 
             {/* Trust program */}
             < section className='mt-9' >
-                <div className=' lg:text-[40px] text-xl flex justify-center text-[#300708] items-center font-["Fraunces"] leading-tight'>Exchange Program</div>
+                <div className=' lg:text-[40px] text-xl flex justify-center text-[#300708] items-center font-["Fraunces"] leading-tight'>
+             Program</div>
                 <div className=' font-medium text-gray-400 lg:text-[25px] text-[13px] text-center flex justify-center items-center font-["Fraunces"]'>Trusted by 2.8M+ families</div>
 
                 <div className='relative w-full lg:h-auto h-[300px] flex flex-wrap justify-center lg:mt-20 mt-8'>
@@ -959,7 +917,7 @@ const Home = () => {
                     </div>
                 </div>
 
-                <div className='flex lg:flex-rows flex-wrap justify-center lg:gap-40 gap-12 mt-9'>
+                <div className='flex md:flex-rows flex-wrap justify-center lg:gap-40 gap-12 mt-9'>
                     <div className='text-center flex flex-col items-center w-27  gap-3 lg:gap-2'><img src={exchange} alt="" className='lg:w-26 w-20' /><span className='text-md lg:text-xl leading-[19px]'>Tanishq Exchange</span></div>
                     <div className='text-center flex flex-col items-center w-27 gap-3 lg:gap-4'><img src={purity} alt="" className='lg:w-26 w-20' /> <span className='text-md lg:text-xl leading-[19px]'>The Purity Guarantee</span></div>
                     <div className='text-center flex flex-col items-center w-27 gap-3 lg:gap-0'><img src={trust} alt="" className='lg:w-26 w-17 ' /><span className='text-md lg:text-xl leading-[19px]'>Complete Transparency and Trust</span></div>
@@ -985,7 +943,7 @@ const Home = () => {
                         return (
                             <div
                                 key={index}
-                                className=" w-[55%] sm:w-[40%] md:w-[35%] lg:w-95 shrink-0 snap-start flex flex-col items-center ">
+                                className=" w-[55%] sm:w-[40%] md:w-[33%] lg:w-95 shrink-0 snap-start flex flex-col items-center ">
 
                                 <div className="w-full h-95 rounded-xl overflow-hidden border border-gray-200">
                                     <img
@@ -1003,22 +961,19 @@ const Home = () => {
             </section >
 
             {/* Gift  */}
-            < section className='mt-5'>
-                <div className='flex flex-wrap justify-center items-center gap-2 '>
+            < section className='mt-5' >
+                <div className='flex flex-wrap justify-center items-center gap-2 w-full '>
 
-                    <div className=' relative lg:h-150 lg:w-140 h-90 w-full rounded-3xl bg-[#F3E8E9] m-3 order-2 lg:order-1'>
+                    <div className=' relative lg:h-150 lg:w-140 h-90 w-full rounded-3xl bg-[#F3E8E9] order-2 lg:order-1'>
 
                         <div className='h-full w-4 lg:w-10 bg-red-900 ms-8 lg:ms-18'></div>
                         <div className='absolute bottom-8 lg:bottom-18 h-4 lg:h-10 w-full bg-red-900 '></div>
-                        <div className='absolute bottom-3 left-3 lg:bottom-8 lg:left-8 '><img src={gift} alt="" className='h-15 lg:h-fit' /></div>
+                        <div className='absolute bottom-3 left-3 lg:bottom-8 lg:left-8'><img src={gift} alt="" className='h-15 lg:h-fit' /></div>
 
                         <div className='absolute top-15 lg:top-27 left-17 lg:left-37'>
                             <div className='lg:text-6xl text-4xl text-red-900'>#GiftOfChoice</div>
-
-                            <div className='mt-2 text-xl w-44 lg:text-xl text-gray-600'>Breathtaking gifts for your loved one’s</div>
-
+                            <div className='mt-2 text-xl w-full lg:text-xl text-gray-600'>Breath taking gifts for your loved one’s</div>
                             <div className='mt-2 lg:mt-1 text-sm lg:text-xl text-red-900 font-semibold'>STARTING AT ₹10,000</div>
-
                             <div className='mt-8 lg:mt-10'><button className='lg:bottom-10 bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 border-1 border-red-900 flex justify-center items-center gap-4 text-xs lg:text-2xl'>Explore Now <ChevronRight /></button></div>
                         </div>
                     </div>
@@ -1026,17 +981,16 @@ const Home = () => {
                     <div className='relative lg:h-150 lg:w-140 h-90 w-full order-1 lg:order-2'>
 
                         <div className='h-full w-full'>
-                            <img src={bg} alt="" className='absolute h-full w-full object-fill hidden lg:block md:block' />
+                            <img src={bg} alt="" className='absolute inset-0 h-full w-full object-fill hidden lg:block md:block' />
                             <img src={bgsm} alt="" className='absolute h-full w-full object-fill block lg:hidden md:hidden' />
                         </div>
 
-                        <div className='absolute md:left-60 lg:top-15 lg:left-14 top-25 left-5 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
-
-                            <img src={exchangeLogo} alt="" className='lg:w-25 w-17 lg:ms-4 md:w-25' />
-
-                            <div className='w-70 text-md lg:text-[27px] lg:w-114 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-[30px] lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
-
-                            <div className='lg:mt-8 lg:mt-10'><button className='lg:bottom-10 lg:bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 lg:border-1 lg:border-yellow-600 flex  justify-center items-center gap-4 text-xs lg:text-2xl lg:text-black text-yellow-600'>Know more <ChevronRight /> </button></div>
+                        <div className='absolute top-25 left-5 right-5 md:left-1/2 md:right-auto md:-translate-x-1/2 lg:top-22 lg:left-14 lg:translate-x-0 flex flex-col items-center justify-center lg:justify-start lg:items-start'>
+                            <img src={exchangeLogo} alt="" className='lg:w-25 w-17 lg:ms-10 md:w-25 ' />
+                            <div className='flex justify-center items-center w-full'>
+                                <div className='w-full  text-md lg:text-[27px] lg:w-114 mt-3 lg:mt-5 lg:text-start text-center px-5 leading-[17px] lg:leading-[30px] lg:text-black text-gray-600'>Exchange your old gold at Tanishq, and help reduce India's dependency on imports.</div>
+                            </div>
+                            <div className='lg:mt-8 lg:mt-10'><button className='lg:ms-0 lg:bottom-10 lg:bg-white rounded-full px-6 py-3 lg:px-7 lg:py-3 lg:border-1 lg:border-yellow-600 flex justify-center items-center gap-4 text-xs lg:text-2xl lg:text-black text-yellow-600'>Know more <ChevronRight /> </button></div>
                         </div>
                     </div>
                 </div>
@@ -1044,7 +998,7 @@ const Home = () => {
 
             {/* Exprence */}
 
-            < section className="lg:border text-center rounded-2xl mx-4 lg:mx-20 py-9 lg:border-gray-300 overflow-hidden mt-15" >
+            < section className="lg:border text-center rounded-2xl mx-4 lg:mx-5 py-9 lg:border-gray-300 overflow-hidden mt-15" >
 
                 <div className='lg:text-[40px] text-xl font-["Fraunces"]'>
                     Tanishq Experience
@@ -1072,17 +1026,23 @@ const Home = () => {
 
                         setExperienceDot(closest);
                     }}
-                    className="flex flex-nowrap lg:flex-wrap lg:justify-center gap-8 lg:gap-5 mt-5 px-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+                    className="flex flex-wrap lg:justify-center mt-5 px-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
                 >
                     {Experience.map((data, index) => (
-                        <div key={index} className="w-[100%] md:w-[42%] lg:w-[31%] shrink-0 snap-start">
-                            <div className="h-64 lg:h-90 w-[100%] rounded-xl overflow-hidden ms-5">
-                                <img src={data.img} alt={data.text} className="h-full w-[100%] object-cover" />
+                        <div key={index} className="h-[360px] lg:h-[400px] w-[360px] overflow-hidden">
+
+                            <div className="h-[280px] lg:h-[320px] w-full overflow-hidden">
+                                <img
+                                    src={data.img}
+                                    alt={data.text}
+                                    className="h-full w-full object-cover"
+                                />
                             </div>
 
-                            <div className="uppercase p-4 text-sm lg:text-lg">
+                            <div className="uppercase p-4 text-sm lg:text-lg ">
                                 {data.text}
                             </div>
+
                         </div>
                     ))}
                 </div>

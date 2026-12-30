@@ -26,7 +26,6 @@ import festiveBanner from '../assets/mobile/festive-picks-mobile.webp'
 import { toast } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
 
-
 import jewllerys from '../assets/jewellery/1.webp'
 import ring from '../assets/jewellery/2.webp'
 import nosepin from '../assets/jewellery/3.webp'
@@ -318,272 +317,270 @@ const Navbar = () => {
             <header className="w-full bg-white px-4 sm:px-6 lg:px-0 ">
 
                 {/*  DESKTOP HEADER  */}
-                <div className=" hidden lg:flex fixed top-0 z-50 items-center justify-center gap-36 w-full bg-white pt-2 ">
+                <div className=" hidden lg:flex fixed top-0 z-50 items-center justify-center w-full px-20 bg-white pt-2 ">
                     {/* Logo */}
-                    <Link to="/" ><img
-                        src={logo}
-                        alt="Logo"
-                        className="h-16 w-16 lg:h-18 lg:w-18 object-contain shrink-0"
-                    /></Link>
+                    <div className='flex justify-between items-center w-full'>
+                        <Link to="/" ><img
+                            src={logo}
+                            alt="Logo"
+                            className="h-16 w-16 lg:h-18 lg:w-18 object-contain shrink-0"
+                        /></Link>
 
-                    {/* Search Bar */}
-                    <div className="flex-1 max-w-xl">
-                        <div className="border border-gray-300 rounded-full px-3 py-2 flex items-center gap-4 ">
+                        {/* Search Bar */}
+                        <div className="flex-1 max-w-xl">
+                            <div className="border border-gray-300 rounded-full px-3 py-2 flex items-center gap-4 ">
 
-                            <Search size={21} strokeWidth={1} className="text-red-900 shrink-0" />
+                                <Search size={21} strokeWidth={1} className="text-red-900 shrink-0" />
 
-                            <div className="flex-1 min-w-0 relative h-6 overflow-hidden">
+                                <div className="flex-1 min-w-0 relative h-6 overflow-hidden">
 
-                                <input
-                                    type="text"
-                                    placeholder=" Search for"
-                                    className="absolute inset-0 w-full bg-transparent focus:outline-none z-10 text-gray-400"
-                                />
+                                    <input
+                                        type="text"
+                                        placeholder=" Search for"
+                                        className="absolute inset-0 w-full bg-transparent focus:outline-none z-10 text-gray-400"
+                                    />
 
-                                <div className="absolute inset-0">
+                                    <div className="absolute inset-0">
 
-                                    {searchTexts.map((text, index) => (
-                                        <div
-                                            key={index}
-                                            className={`absolute inset-0 flex items-center transition-all duration-500 ease-in-out  ${index === placeholderIndex
-                                                ? "translate-y-0 opacity-100"
-                                                : index === (placeholderIndex - 1 + searchTexts.length) % searchTexts.length
-                                                    ? "-translate-y-full opacity-0"
-                                                    : "translate-y-full opacity-0"
-                                                }`}
-                                        >
-                                            <span className="text-gray-300 text-sm ms-19 ">
-                                                {text}
-                                            </span>
-                                        </div>
-                                    ))}
+                                        {searchTexts.map((text, index) => (
+                                            <div
+                                                key={index}
+                                                className={`absolute inset-0 flex items-center transition-all duration-500 ease-in-out  ${index === placeholderIndex
+                                                    ? "translate-y-0 opacity-100"
+                                                    : index === (placeholderIndex - 1 + searchTexts.length) % searchTexts.length
+                                                        ? "-translate-y-full opacity-0"
+                                                        : "translate-y-full opacity-0"
+                                                    }`}
+                                            >
+                                                <span className="text-gray-300 text-sm ms-19 ">
+                                                    {text}
+                                                </span>
+                                            </div>
+                                        ))}
+
+                                    </div>
 
                                 </div>
+                                <Camera size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
+
+                                <Mic size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
 
                             </div>
-                            <Camera size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
-
-                            <Mic size={21} strokeWidth={1} className="text-red-900 cursor-pointer shrink-0" />
-
                         </div>
-                    </div>
 
-                    {/* Right Icons */}
+                        {/* Right Icons */}
 
-                    <div className="flex items-center gap-4 lg:gap-8 text-red-900 shrink-0">
+                        <div className="flex items-center gap-4 lg:gap-8 text-red-900 shrink-0">
 
-                        <div title=''>
-                            <Link to="/diamonds">
-                                <Gem size={22} strokeWidth={1} />
+                            <div title=''>
+                                <Link to="/diamonds">
+                                    <Gem size={22} strokeWidth={1} />
+                                </Link>
+                            </div>
+
+                            <Store size={22} strokeWidth={1} />
+
+                            <Link to="/wishlist" className="relative">
+                                <Heart size={23} />
                             </Link>
-                        </div>
 
-                        <Store size={22} strokeWidth={1} />
+                            {/* USER MENU */}
+                            <div
+                                className="relative hidden md:block"
+                                onMouseEnter={() => setUserMenu(true)}
+                                onMouseLeave={() => setUserMenu(false)}
+                            >
+                                <UserRound size={21} className="cursor-pointer hover:border-b-2 border-red-900" />
 
-                        <Link to="/wishlist" className="relative">
-                            <Heart size={23} />
-                        </Link>
+                                {userMenu && (
+                                    <div className="absolute -right-30 top-3 z-50 mt-3 w-60 rounded-xl bg-white p-3 shadow-xl">
 
-                        {/* USER MENU */}
-                        <div
-                            className="relative hidden md:block"
-                            onMouseEnter={() => setUserMenu(true)}
-                            onMouseLeave={() => setUserMenu(false)}
-                        >
-                            <UserRound size={21} className="cursor-pointer hover:border-b-2 border-red-900" />
+                                        <div className='flex flex-col gap-2'>
 
-                            {userMenu && (
-                                <div className="absolute -right-30 top-3 z-50 mt-3 w-60 rounded-xl bg-white p-3 shadow-xl">
+                                            <div className='group flex gap-1 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900'>
 
-                                    <div className='flex flex-col gap-2'>
+                                                <div>
+                                                    {isLoggedIn ? (
+                                                        <button onClick={() => navigate("/profile")} className='flex gap-2 justify-center items-center'>
+                                                            <CircleUserRound size={25} strokeWidth={1} /> View Profile
+                                                        </button>
+                                                    ) : (
+                                                        <button onClick={() => setlogin(true)} className='flex gap-2 justify-center items-center'>
+                                                            <span><img src={gift} /></span>
+                                                            Login / Register
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
 
-                                        <div className='group flex gap-1 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900'>
+                                            <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900'>
+                                                <MessagesSquare strokeWidth={1} color='black' className='h-7 w-7' />
+                                                Contact Us
+                                            </div>
 
-                                            <div>
-                                                {isLoggedIn ? (
-                                                    <button onClick={() => navigate("/profile")} className='flex gap-2 justify-center items-center'>
-                                                        <CircleUserRound size={25} strokeWidth={1} /> View Profile
-                                                    </button>
-                                                ) : (
-                                                    <button onClick={() => setlogin(true)} className='flex gap-2 justify-center items-center'>
-                                                        <span><img src={gift} /></span>
-                                                        Login / Register
-                                                    </button>
-                                                )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* CART */}
+                            <Link to="/cart" className="flex relative" title="Cart">
+                                <ShoppingBag size={22} strokeWidth={1} />
+
+                                <sup className="absolute left-4 bg-red-900 h-4 w-4 rounded-full text-white flex justify-center items-center text-xs">
+                                    {cartCount}
+                                </sup>
+                            </Link>
+
+                            {/* LOGIN POPUP */}
+                            {login && (
+                                <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-3 md:p-6">
+
+                                    {/* MAIN POPUP */}
+                                    <div className="relative flex w-full max-w-[1090px] flex-col gap-5 rounded-xl bg-[#FFF1DB] md:flex-row md:gap-7 md:p-8">
+
+                                        {/* CLOSE BUTTON */}
+                                        <button
+                                            onClick={() => setlogin(false)}
+                                            className="absolute right-4 top-3 z-20 text-3xl text-gray-700 hover:text-black"
+                                        >
+                                            <X />
+                                        </button>
+
+                                        {/* LEFT PROMOTIONAL SECTION */}
+                                        <div className="hidden w-1/2 flex-col items-center justify-between rounded-2xl border border-[#D9B987] p-6 md:flex ms-9">
+                                            <img src={loginbg} alt="" className='relative' />
+
+                                            <div className='absolute'>
+                                                <div className="flex h-fit w-fit items-center justify-center rounded-full p-3 bg-gradient-to-t from-white to-[#F2D2BD]">
+                                                    <div className='border border-[#F2D2BD] rounded-full p-1'>
+                                                        <img src={box} alt="Tanishq welcome offer" className="h-full w-full object-contain" />
+                                                    </div>
+                                                </div>
+
+                                                <div className='absolute top-40 -left-10 w-80'>
+                                                    <img src={ribbon} alt="" className='w-70 relative' />
+                                                    <div className="text-center absolute left-15 top-4">
+                                                        <p className="text-md text-gray-600 leading-[13px]">
+                                                            On your first order get
+                                                        </p>
+
+                                                        <h2 className="font-['Fraunces'] text-3xl font-bold text-[#80520E]">
+                                                            ₹500 <span className="text-2xl font-normal">off</span>
+                                                        </h2>
+
+                                                        <h3 className="mt-8 font-['Fraunces'] text-[22px] text-[#A47732]">
+                                                            And other benefits
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* BENEFITS */}
+                                            <div className="mt-10 absolute bottom-12 left-19 flex flex-wrap gap-5 text-xs text-gray-500">
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
+                                                    <img src={encircle} alt="" className='w-5' />
+                                                    Encircle & Tata Neu coins
+                                                </span>
+
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
+                                                    <img src={wishlist} alt="" />
+                                                    Unlock wishlist
+                                                </span>
+
+                                                <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
+                                                    <img src={shopping} alt="" />
+                                                    Personalized shopping
+                                                </span>
                                             </div>
                                         </div>
 
-                                        <div className='group flex gap-2 border border-transparent hover:bg-[#F3E8E9] hover:border-red-900 h-13 w-full justify-start px-5 items-center rounded-xl cursor-pointer text-lg text-black hover:text-red-900'>
-                                            <MessagesSquare strokeWidth={1} color='black' className='h-7 w-7' />
-                                            Contact Us
-                                        </div>
+                                        {/* RIGHT LOGIN SECTION */}
+                                        <div className="flex min-h-[350px] w-full flex-col justify-between rounded-2xl bg-white p-7 shadow-lg md:min-h-[355px] md:w-1/2 md:p-9 me-10">
 
+                                            <div>
+                                                <h2 className="font-['Fraunces'] text-2xl font-bold text-gray-700">
+                                                    Welcome to Tanishq!
+                                                </h2>
+
+                                                <p className="mt-1 text-sm text-gray-600">
+                                                    Login/Signup to get exclusive Tanishq privileges
+                                                </p>
+                                            </div>
+
+                                            {/* USERNAME */}
+                                            <div>
+                                                <div className="mt-4 my-1 flex w-full items-center rounded-full border border-gray-300 p-1">
+                                                    <div className="flex items-center border-r border-gray-200 px-3 py-3">
+                                                        <span className="text-gray-500">
+                                                            <UserRound size={15} />
+                                                        </span>
+                                                    </div>
+
+                                                    <input
+                                                        type="text"
+                                                        value={username}
+                                                        onChange={(e) => setUsername(e.target.value)}
+                                                        placeholder="Enter username"
+                                                        required
+                                                        className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500" />
+                                                </div>
+
+                                                {/* PASSWORD */}
+                                                <div className="my-4 flex w-full items-center rounded-full border border-gray-300 p-1">
+                                                    <div className="flex items-center border-r border-gray-200 px-3 py-3">
+                                                        <span className="text-gray-500">
+                                                            <Lock size={15} />
+                                                        </span>
+                                                    </div>
+
+                                                    <input
+                                                        type="password"
+                                                        value={password}
+                                                        onChange={(e) => setPassword(e.target.value)}
+                                                        placeholder="Enter password"
+                                                        required
+                                                        className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500" />
+                                                </div>
+
+                                                {message && (
+                                                    <p className={`text-center text-sm mt-2 ${messageType === "success" ? "text-green-600" : "text-red-600"}`}>
+                                                        {message}
+                                                    </p>
+                                                )}
+
+                                                <div className="w-full flex justify-center items-center mt-3">
+                                                    <button
+                                                        type="button"
+                                                        disabled={!username.trim() || !password}
+                                                        onClick={handleLogin}
+                                                        className="rounded-full bg-[#A95C68] px-13 py-2 text-md text-white transition disabled:cursor-not-allowed disabled:opacity-80"
+                                                    >
+                                                        Login
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* TERMS */}
+                                            <p className="text-center text-xs text-gray-500 tracking-wider mt-4">
+                                                By continuing, I agree to
+                                                <a href="#" className="mx-1 text-[#873D47] underline">
+                                                    Terms of Use
+                                                </a>
+                                                &
+                                                <a href="#" className="ml-1 text-[#873D47] underline">
+                                                    Privacy Notice
+                                                </a>
+                                            </p>
+
+                                        </div>
                                     </div>
                                 </div>
                             )}
+
                         </div>
-
-                        {/* CART */}
-                        <Link to="/cart" className="flex relative" title="Cart">
-                            <ShoppingBag size={22} strokeWidth={1} />
-
-                            <sup className="absolute left-4 bg-red-900 h-4 w-4 rounded-full text-white flex justify-center items-center text-xs">
-                                {cartCount}
-                            </sup>
-                        </Link>
-
-                        {/* LOGIN POPUP */}
-                        {login && (
-                            <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-3 md:p-6">
-
-                                {/* MAIN POPUP */}
-                                <div className="relative flex w-full max-w-[1090px] flex-col gap-5 rounded-xl bg-[#FFF1DB] md:flex-row md:gap-7 md:p-8">
-
-                                    {/* CLOSE BUTTON */}
-                                    <button
-                                        onClick={() => setlogin(false)}
-                                        className="absolute right-4 top-3 z-20 text-3xl text-gray-700 hover:text-black"
-                                    >
-                                        <X />
-                                    </button>
-
-                                    {/* LEFT PROMOTIONAL SECTION */}
-                                    <div className="hidden w-1/2 flex-col items-center justify-between rounded-2xl border border-[#D9B987] p-6 md:flex ms-9">
-                                        <img src={loginbg} alt="" className='relative' />
-
-                                        <div className='absolute'>
-                                            <div className="flex h-fit w-fit items-center justify-center rounded-full p-3 bg-gradient-to-t from-white to-[#F2D2BD]">
-                                                <div className='border border-[#F2D2BD] rounded-full p-1'>
-                                                    <img src={box} alt="Tanishq welcome offer" className="h-full w-full object-contain" />
-                                                </div>
-                                            </div>
-
-                                            <div className='absolute top-40 -left-10 w-80'>
-                                                <img src={ribbon} alt="" className='w-70 relative' />
-                                                <div className="text-center absolute left-15 top-4">
-                                                    <p className="text-md text-gray-600 leading-[13px]">
-                                                        On your first order get
-                                                    </p>
-
-                                                    <h2 className="font-['Fraunces'] text-3xl font-bold text-[#80520E]">
-                                                        ₹500 <span className="text-2xl font-normal">off</span>
-                                                    </h2>
-
-                                                    <h3 className="mt-8 font-['Fraunces'] text-[22px] text-[#A47732]">
-                                                        And other benefits
-                                                    </h3>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* BENEFITS */}
-                                        <div className="mt-10 absolute bottom-12 left-19 flex flex-wrap gap-5 text-xs text-gray-500">
-                                            <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
-                                                <img src={encircle} alt="" className='w-5' />
-                                                Encircle & Tata Neu coins
-                                            </span>
-
-                                            <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
-                                                <img src={wishlist} alt="" />
-                                                Unlock wishlist
-                                            </span>
-
-                                            <span className='flex gap-1 justify-center items-center tracking-wide text-[12px]'>
-                                                <img src={shopping} alt="" />
-                                                Personalized shopping
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    {/* RIGHT LOGIN SECTION */}
-                                    <div className="flex min-h-[350px] w-full flex-col justify-between rounded-2xl bg-white p-7 shadow-lg md:min-h-[355px] md:w-1/2 md:p-9 me-10">
-
-                                        <div>
-                                            <h2 className="font-['Fraunces'] text-2xl font-bold text-gray-700">
-                                                Welcome to Tanishq!
-                                            </h2>
-
-                                            <p className="mt-1 text-sm text-gray-600">
-                                                Login/Signup to get exclusive Tanishq privileges
-                                            </p>
-                                        </div>
-
-                                        {/* USERNAME */}
-                                        <div>
-                                            <div className="mt-4 my-1 flex w-full items-center rounded-full border border-gray-300 p-1">
-                                                <div className="flex items-center border-r border-gray-200 px-3 py-3">
-                                                    <span className="text-gray-500">
-                                                        <UserRound size={15} />
-                                                    </span>
-                                                </div>
-
-                                                <input
-                                                    type="text"
-                                                    value={username}
-                                                    onChange={(e) => setUsername(e.target.value)}
-                                                    placeholder="Enter username"
-                                                    required
-                                                    className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500"
-                                                />
-                                            </div>
-
-                                            {/* PASSWORD */}
-                                            <div className="my-4 flex w-full items-center rounded-full border border-gray-300 p-1">
-                                                <div className="flex items-center border-r border-gray-200 px-3 py-3">
-                                                    <span className="text-gray-500">
-                                                        <Lock size={15} />
-                                                    </span>
-                                                </div>
-
-                                                <input
-                                                    type="password"
-                                                    value={password}
-                                                    onChange={(e) => setPassword(e.target.value)}
-                                                    placeholder="Enter password"
-                                                    required
-                                                    className="min-w-0 flex-1 px-3 text-sm outline-none text-gray-500"
-                                                />
-                                            </div>
-
-                                            {message && (
-                                                <p className={`text-center text-sm mt-2 ${messageType === "success" ? "text-green-600" : "text-red-600"}`}>
-                                                    {message}
-                                                </p>
-                                            )}
-
-                                            <div className="w-full flex justify-center items-center mt-3">
-                                                <button
-                                                    type="button"
-                                                    disabled={!username.trim() || !password}
-                                                    onClick={handleLogin}
-                                                    className="rounded-full bg-[#A95C68] px-13 py-2 text-md text-white transition disabled:cursor-not-allowed disabled:opacity-80"
-                                                >
-                                                    Login
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        {/* TERMS */}
-                                        <p className="text-center text-xs text-gray-500 tracking-wider mt-4">
-                                            By continuing, I agree to
-                                            <a href="#" className="mx-1 text-[#873D47] underline">
-                                                Terms of Use
-                                            </a>
-                                            &
-                                            <a href="#" className="ml-1 text-[#873D47] underline">
-                                                Privacy Notice
-                                            </a>
-                                        </p>
-
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-
                     </div>
                 </div>
-
-
 
                 {/* ================= MOBILE HEADER ================= */}
                 <div className="fixed top-0 left-0 z-[100] bg-white w-full px-4 pb-2 shadow-xl">
@@ -689,8 +686,7 @@ const Navbar = () => {
                                     <div className="sticky top-0 bg-white z-10 flex items-center justify-between px-4 py-5 border-b">
 
                                         <button
-                                            onClick={() => setSelectedCategory(null)}
-                                        >
+                                            onClick={() => setSelectedCategory(null)}>
                                             <ArrowLeft size={23} />
                                         </button>
 
@@ -814,7 +810,7 @@ const Navbar = () => {
                                 <div
                                     key={index}
                                     onMouseEnter={() => setActiveMenu(item.title)}
-                                    className={`group relative flex items-center gap-2 cursor-pointer whitespace-nowrap text-md pt-2 pb-2 transition-colors duration-300 ease-in-out
+                                    className={`group relative flex items-center gap-1 cursor-pointer whitespace-nowrap text-xs pt-2 pb-2 transition-colors duration-300 ease-in-out
         ${activeMenu === item.title
                                             ? "font-semibold text-red-900"
                                             : "text-gray-700 hover:text-red-900"
@@ -871,7 +867,7 @@ const Navbar = () => {
                                     <div className=' w-200 h-123'>
                                         <div className='grid grid-cols-3'>
                                             <div className=' border-b border-r border-gray-200 flex flex-col items-center justify-center'>
-                                                <div className='flex flex-col gap-7 py-9'>
+                                                <div className='flex flex-col gap-7 py-9 '>
                                                     <div className=' group flex gap-2 hover:shadow-lg hover:bg-gray-100 h-15 w-50 justify-start px-6 items-center rounded-xl cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={jewllerys} alt="" className='h-7 w-7 rounded-full' /></div>All Jewellery</div>
                                                     <div className='group flex gap-2 hover:shadow-lg  hover:bg-gray-100 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={ring} alt="" className='h-7 w-7 rounded-full' /></div>Finger Rings</div>
                                                     <div className='group flex gap-2 hover:shadow-lg hover:bg-gray-100 h-15 w-50 justify-start px-6 items-center rounded-xl  cursor-pointer'><div className='h-10 w-10 rounded-full border border-transparent group-hover:border-red-900 bg-gray-100 flex items-center justify-center'><img src={nosepin} alt="" className='h-7 w-7 rounded-full' /></div>Nose Pin</div>
