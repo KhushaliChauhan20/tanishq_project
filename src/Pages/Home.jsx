@@ -1061,7 +1061,7 @@ const Home = () => {
             < section className='mt-5' >
                 <div className='flex flex-wrap justify-center items-center gap-2 w-full '>
 
-                    <div className=' relative lg:h-150 lg:w-140 md:w-150 sm:w-150 h-90 w-full rounded-3xl bg-[#F3E8E9] order-2 lg:order-1'>
+                    <div className=' relative lg:h-150 lg:w-140 md:w-150 sm:w-150 h-90 w-150 rounded-3xl bg-[#F3E8E9] order-2 lg:order-1'>
 
                         <div className='h-full w-4 lg:w-10 bg-red-900 ms-8 lg:ms-18'></div>
                         <div className='absolute bottom-8 lg:bottom-18 h-4 lg:h-10 w-full bg-red-900 '></div>
