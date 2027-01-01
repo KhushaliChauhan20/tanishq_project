@@ -257,11 +257,87 @@ const Home = () => {
             }
         });
     }, [current]);
+    const [wishlist, setWishlist] = useState([]);
 
+    const userId = localStorage.getItem("userId");
+    const currentProduct = {
+        id: 101,
+        productId: "pendant-101",
+        name: "Iridescent Blossom Diamond Pendant",
+        price: 43363,
+        image: product,
+        category: "Pendant"
+    };
 
+    const toggleWishlist = async (item) => {
+        if (!userId) {
+            alert("Please login first!");
+            return;
+        }
+
+        const isWishlisted = wishlist.some(
+            (p) => p.productId === item.productId
+        );
+
+        try {
+            const response = await fetch(
+                isWishlisted
+                    ? `http://localhost:5000/api/wishlist/${userId}/${item.productId}`
+                    : `http://localhost:5000/api/wishlist/${userId}`,
+                {
+                    method: isWishlisted ? "DELETE" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    ...(!isWishlisted && {
+                        body: JSON.stringify({
+                            product: {
+                                productId: item.productId,
+                                name: item.name,
+                                price: item.price,
+                                image: item.image,
+                                category: item.category
+                            }
+                        })
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setWishlist(data.wishlist.products || []);
+            }
+
+        } catch (error) {
+            console.log("Wishlist error:", error);
+        }
+    };
+
+    useEffect(() => {
+        const fetchWishlist = async () => {
+            if (!userId) return;
+
+            try {
+                const response = await fetch(
+                    `http://localhost:5000/api/wishlist/${userId}`
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setWishlist(data.wishlist.products || []);
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        };
+
+        fetchWishlist();
+    }, [userId]);
     return (
         <>
-
+        <div className="w-full max-w-full overflow-x-hidden">
             <section className="w-full overflow-hidden py-5">
 
                 <Swiper
@@ -331,7 +407,7 @@ const Home = () => {
                 <div className='text-[#300708] text-2xl lg:text-[40px] flex justify-center items-center font-["Fraunces"] leading-tight'>Tanishq Collections</div>
                 <div className=' font-medium text-gray-600 lg:text-[24px] flex justify-center items-center font-["Fraunces"]'>Explore our newly launched collection</div>
                 <div className='grid grid-cols-1 md:grid-cols-2 mx-5 md:mx-22 my-8 gap-2'>
-                    <div className='flex justify-end items-end md:justify-center '>
+                    <div className='flex justify-end items-end md:justify-center sm:justify-center '>
                         <img src={under50} alt="" className='lg:h-full object-cover rounded-xl' /></div>
                     <div className='flex flex-col gap-2 items-center md:justify-center '>
                         <div><img src={stunning} alt="" className='rounded-xl' /></div>
@@ -427,7 +503,30 @@ const Home = () => {
                                     </div>
                                 </div>
 
-                                <Heart fill='white' strokeWidth={1} className=' h-5 w-5  absolute top-3 z-30 right-3' />
+                                <button
+                                    type="button"
+                                    onClick={() => toggleWishlist(currentProduct)}
+                                    className="absolute top-3 right-3 z-30 hover:scale-110 transition-transform"
+                                >
+                                    <Heart
+                                        className="h-5 w-5"
+                                        fill={
+                                            wishlist.some(
+                                                (item) => item.productId === currentProduct.productId
+                                            )
+                                                ? "red"
+                                                : "white"
+                                        }
+                                        stroke={
+                                            wishlist.some(
+                                                (item) => item.productId === currentProduct.productId
+                                            )
+                                                ? "red"
+                                                : "#C4C4C4"
+                                        }
+                                        strokeWidth={1.5}
+                                    />
+                                </button>
                             </div>
                         </div>
                         <div className="mt-2 text-xl truncate">
@@ -458,7 +557,7 @@ const Home = () => {
                 <div className="w-full mt-10 overflow-x-auto overflow-y-hidden px-4  scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:px-22 ">
 
                     {/* Grid */}
-                    <div className="grid grid-cols-4 w-max gap-4 lg:w-full lg:gap-3">
+                    <div className="grid grid-cols-4 gap-4 lg:w-full lg:gap-3">
 
                         {categories.map(function (data, index) {
                             return (
@@ -504,12 +603,12 @@ const Home = () => {
                 </div>
 
                 {/* Cards Section */}
-                <div className="mt-10 ms-3 lg:ms-0 flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden px-4 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
+                <div className="mt-10 ms-3 lg:ms-0 flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden px-2 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
                     {trending.map(function (data, index) {
                         return (
                             <div
                                 key={index}
-                                className=" w-[55%] sm:w-[40%] md:w-[35%] lg:w-95 shrink-0 snap-start flex flex-col items-center ">
+                                className=" w-[55%] sm:w-[40%] md:w-[35%] lg:w-80 xl:w-85 2xl:w-95 shrink-0 snap-start flex flex-col items-center ">
 
                                 <div className="w-full h-90 rounded-xl overflow-hidden border border-gray-200">
                                     <img
@@ -731,42 +830,40 @@ const Home = () => {
                                 const position = positions[offset + 2];
 
                                 return (
-                                    <>
-                                        <div
-                                            key={index}
-                                            className={`carousel-card absolute left-1/2 top-1/2 h-[340px] w-[calc(100%-24px)] max-w-[300px] sm:h-[350px] sm:w-[250px] lg:h-[420px] lg:w-[310px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl transition-all duration-700 ease-in-out
-                                    ${offset === 0 ? "active" : ""}`}
-                                            style={{
-                                                transform: `translate(-50%, -50%) translateX(${position.x}px) scale(${position.scale})`,
-                                                zIndex: 10 - Math.abs(offset),
-                                                opacity: offset === 0 ? 1 : 0.7,
-                                            }} >
-                                            <video
-                                                src={data.video}
-                                                className="h-full w-full object-cover cursor-pointer"
-                                                playsInline
-                                                muted
-                                                onClick={(e) => handleVideoClick(e, index)}
-                                                onEnded={() => {
-                                                    setPlayingVideo(null);
-                                                    playingVideoRef.current = null;
-                                                }}
-                                            />
+                                    <div
+                                        key={index}
+                                        className={`carousel-card absolute left-1/2 top-1/2 h-[340px] w-[calc(100%-24px)] max-w-[300px] sm:h-[350px] sm:w-[250px] lg:h-[420px] lg:w-[310px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl transition-all duration-700 ease-in-out ${offset === 0 ? "active" : ""}`}
+                                        style={{
+                                            transform: `translate(-50%, -50%) translateX(${position.x}px) scale(${position.scale})`,
+                                            zIndex: 10 - Math.abs(offset),
+                                            opacity: offset === 0 ? 1 : 0.7,
+                                        }}
+                                    >
+                                        <video
+                                            src={data.video}
+                                            className="h-full w-full object-cover cursor-pointer"
+                                            playsInline
+                                            muted
+                                            onClick={(e) => handleVideoClick(e, index)}
+                                            onEnded={() => {
+                                                setPlayingVideo(null);
+                                                playingVideoRef.current = null;
+                                            }}
+                                        />
 
-                                            {playingVideo !== index && (
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        const video = e.currentTarget.previousElementSibling;
-                                                        handleVideoClick({ currentTarget: video }, index);
-                                                    }}
-                                                    className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/40 backdrop-blur-sm"
-                                                >
-                                                    <Play size={28} fill="white" color="white" />
-                                                </button>
-                                            )}
-                                        </div>
-                                    </>
+                                        {playingVideo !== index && (
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    const video = e.currentTarget.previousElementSibling;
+                                                    handleVideoClick({ currentTarget: video }, index);
+                                                }}
+                                                className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/40 backdrop-blur-sm"
+                                            >
+                                                <Play size={28} fill="white" color="white" />
+                                            </button>
+                                        )}
+                                    </div>
                                 );
                             })}
                         </div>
@@ -797,13 +894,13 @@ const Home = () => {
             {/*  Tanishq Assurance */}
 
             < section className="w-full" >
-                <div className="flex flex-col lg:flex-row">
+                <div className="flex flex-col lg:flex-row mt-5">
 
                     {/* Left Section - Heading */}
                     <div className=" w-full lg:w-1/2 h-[80px] lg:h-[400px] border-t border-gray-300 lg:border-e flex flex-col justify-center items-center px-4 py-10 md:py-20">
                         <div className="flex flex-col items-center text-center">
 
-                            <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-['Fraunces']">
+                            <span className="text-4xl  sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-['Fraunces']">
                                 Tanishq
                                 <span className="text-red-900">&nbsp;Assurance</span>
                             </span>
@@ -869,7 +966,7 @@ const Home = () => {
             {/* Trust program */}
             < section className='mt-9' >
                 <div className=' lg:text-[40px] text-xl flex justify-center text-[#300708] items-center font-["Fraunces"] leading-tight'>
-             Program</div>
+                    Program</div>
                 <div className=' font-medium text-gray-400 lg:text-[25px] text-[13px] text-center flex justify-center items-center font-["Fraunces"]'>Trusted by 2.8M+ families</div>
 
                 <div className='relative w-full lg:h-auto h-[300px] flex flex-wrap justify-center lg:mt-20 mt-8'>
@@ -938,7 +1035,7 @@ const Home = () => {
                 </div>
 
                 {/* Cards Section */}
-                <div className="mt-10 ms-4 flex flex-nowrap  gap-3 overflow-x-auto overflow-y-hidden px-4 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
+                <div className="mt-10 ms-4 flex flex-nowrap gap-3 overflow-x-auto overflow-y-hidden px-4 pb-3 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] lg:overflow-visible lg:justify-center lg:gap-3 lg:px-0">
                     {gender.map(function (data, index) {
                         return (
                             <div
@@ -964,7 +1061,7 @@ const Home = () => {
             < section className='mt-5' >
                 <div className='flex flex-wrap justify-center items-center gap-2 w-full '>
 
-                    <div className=' relative lg:h-150 lg:w-140 h-90 w-full rounded-3xl bg-[#F3E8E9] order-2 lg:order-1'>
+                    <div className=' relative lg:h-150 lg:w-140 md:w-150 h-90 w-full rounded-3xl bg-[#F3E8E9] order-2 lg:order-1'>
 
                         <div className='h-full w-4 lg:w-10 bg-red-900 ms-8 lg:ms-18'></div>
                         <div className='absolute bottom-8 lg:bottom-18 h-4 lg:h-10 w-full bg-red-900 '></div>
@@ -1026,12 +1123,12 @@ const Home = () => {
 
                         setExperienceDot(closest);
                     }}
-                    className="flex flex-wrap justify-center mt-5 px-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+                    className="flex flex-nowrap justify-start mt-5 px-0 overflow-x-auto overflow-y-hidden lg:overflow-visible lg:flex-wrap lg:justify-center snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
                 >
                     {Experience.map((data, index) => (
-                        <div key={index} className="h-[360px] lg:h-[400px] w-[360px] overflow-hidden">
+                        <div key={index} className="h-[360px] lg:h-[400px] w-[300px] shrink-0 overflow-hidden">
 
-                            <div className="h-[280px] lg:h-[320px] w-full overflow-hidden">
+                            <div className="h-[280px] sm:h-[280px] lg:h-[320px] w-full overflow-hidden">
                                 <img
                                     src={data.img}
                                     alt={data.text}
@@ -1061,7 +1158,7 @@ const Home = () => {
 
             </section >
 
-
+</div>
         </>
     )
 }
